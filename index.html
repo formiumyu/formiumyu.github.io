@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미우뮤 팬 홈페이지</title>
+<meta name="claude:search" content="코스플레이어 미우뮤를 소개하는 팬 제작 비공식 홈페이지. 소개, 게임별 코스 비율과 올해 입은 캐릭터, 다가오는 행사 티켓과 달별 지난 행사 목록, 공식 활동, SNS 링크, 2026 연말정산으로 가는 길이 있고. 검은 바탕에 로즈 핑크 하나, 큰 글씨와 손글씨체 메모, 테이프 붙인 출입증 그림으로 꾸민 팬 진(zine) 느낌의 팬사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#100e11;--bg2:#17141a;--ink:#eee8ea;--mute:#9c9499;--rose:#e0588a;--rose2:#f0a0bd;--line:rgba(255,255,255,.12);--tape:rgba(232,214,190,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.pen{font-family:"Nanum Pen Script",cursive;color:var(--rose2);font-size:24px;line-height:1.15}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:rgba(16,14,17,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px 14px;padding:6px max(5vw,16px);flex-wrap:wrap}
+nav .logo{font-family:"Nanum Pen Script",cursive;font-size:30px;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:8px 10px;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center;min-height:min(84vh,720px)}
+.hero h1{font-size:clamp(110px,21vw,290px);letter-spacing:-.02em;line-height:.86;margin:10px 0 0 -.04em}
+.hero .note1{display:inline-block;transform:rotate(-3deg)}
+.hero .sub{font-size:clamp(17px,1.8vw,20px);max-width:27em;margin:26px 0 0;color:#d9d1d5}
+.hero .sub b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700}
+.lnk{color:var(--ink);text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.stage{position:relative;display:flex;justify-content:center;padding:40px 0 10px}
+.strap{position:absolute;top:-70px;left:50%;width:40px;height:130px;margin-left:-20px;background:repeating-linear-gradient(180deg,#2a2329 0 16px,var(--rose) 16px 19px);border-radius:0 0 6px 6px}
+.badge{position:relative;width:min(100%,340px);background:#1d191f;border:1px solid var(--line);border-radius:20px;padding:28px 24px 20px;transform:rotate(4deg)}
+.badge:before,.badge:after{content:"";position:absolute;width:92px;height:28px;background:var(--tape)}
+.badge:before{top:-12px;left:-22px;transform:rotate(-28deg)}
+.badge:after{bottom:30px;right:-30px;transform:rotate(-58deg)}
+.badge .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}
+.badge .top span:first-child{color:var(--rose2)}
+.face{margin:14px 0 12px;height:150px;border-radius:12px;background:linear-gradient(165deg,#2e2229,#4a2436);position:relative;overflow:hidden}
+.face i{position:absolute;border-radius:50%}
+.face .h{width:122px;height:122px;left:50%;margin-left:-61px;bottom:-40px;background:#0d0b0e}
+.face .k{width:64px;height:64px;left:50%;margin-left:-32px;top:22px;background:#d6bcb1}
+.face .r{width:56px;height:56px;right:-14px;top:-14px;background:var(--rose);opacity:.8}
+.face .q{left:0;right:0;bottom:8px;text-align:center;font-style:normal;color:#e8dfe3;font-size:13px;border-radius:0}
+.badge .name{font-family:"Black Han Sans",sans-serif;font-size:42px;line-height:1}
+.badge dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:10px 0 14px;font-size:14px}
+.badge dt{color:var(--mute)}.badge dd{margin:0}
+.badge .bc{height:32px;background:repeating-linear-gradient(90deg,#d9d1d5 0 2px,transparent 2px 5px,#d9d1d5 5px 8px,transparent 8px 9px,#d9d1d5 9px 10px,transparent 10px 13px);opacity:.8}
+.badge .pen{position:absolute;left:-70px;bottom:-34px;transform:rotate(-8deg);font-size:22px}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;display:flex;white-space:nowrap}
+.marq div{display:flex;flex:none}
+.marq span{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,3.6vw,44px);padding:0 .45em;color:transparent;-webkit-text-stroke:1px #6f6469}
+.marq span:nth-child(5n+1){color:var(--ink);-webkit-text-stroke:0}
+.marq span:after{content:"✦";font-size:.45em;vertical-align:.35em;margin-left:.9em;color:var(--rose);-webkit-text-stroke:0}
+@media(prefers-reduced-motion:no-preference){.marq div{animation:mq 80s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,100px);align-items:start}
+h2{font-size:clamp(36px,5.4vw,64px);margin-bottom:18px}
+.about p{font-size:17px;max-width:32em;margin:0 0 14px;color:#d9d1d5}
+.about .pen{margin-top:20px;transform:rotate(-2deg);display:inline-block}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.nums div{padding:18px 0 22px;border-top:1px solid var(--line)}
+.nums div:nth-child(odd){padding-right:16px}
+.nums div:nth-child(2){margin-top:60px}.nums div:nth-child(4){margin-top:60px}
+.nums .disp{font-size:clamp(48px,7vw,96px);display:block}
+.nums div:first-child .disp{color:var(--rose)}
+.nums b{display:block;margin-top:6px}.nums small{color:var(--mute);font-size:14px}
+/* cos */
+.cos{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px)}
+.lead{font-size:17px;color:#c9c0c5;max-width:40em;margin:0 0 30px}
+ol.games{list-style:none;margin:0;padding:0}
+.games li{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.games .ln i{display:block;height:6px;border-radius:6px;background:#5a4851}
+.games li.top{font-size:20px;font-weight:700}
+.games li.top .ln i{height:14px;background:var(--rose)}
+.games b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:20px;text-align:end}
+.games li.top b{font-size:30px;color:var(--rose)}
+.chars{line-height:2.1;font-size:17px}
+.chars span{white-space:nowrap;margin-right:.35em}
+.chars span:after{content:" /";color:#4b4248}
+.chars span:last-child:after{content:""}
+.chars .cm{white-space:nowrap;font-family:"Nanum Pen Script",cursive;font-style:normal;font-size:24px;color:var(--rose2);margin:0 .4em 0 .2em}
+.chars span:has(+.cm):after{content:""}
+.chars small{font-size:13px;color:var(--mute);margin-left:4px}
+.chars .hi{font-family:"Black Han Sans",sans-serif;font-size:24px;color:var(--rose2)}
+.chars-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.chars-h h3{font-size:28px}
+/* schedule */
+.sch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.sch .side{position:sticky;top:90px}
+.ticket{display:grid;grid-template-columns:7.2em minmax(0,1fr);background:var(--ink);color:#151215;border-radius:14px;margin-bottom:18px;transform:rotate(-1.5deg);position:relative}
+.ticket .stub{padding:18px 12px;text-align:center;border-right:2px dashed #b9b0b4;display:flex;flex-direction:column;justify-content:center}
+.ticket .stub b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:34px;line-height:1;color:var(--rose)}
+.ticket .stub small{font-size:13px;margin-top:4px}
+.ticket .body{padding:18px}
+.ticket h3{font-size:26px}.ticket p{margin:6px 0 0;font-size:15px}
+.ticket.tbd{background:transparent;color:var(--ink);border:1.5px dashed #6a6066;transform:rotate(1deg)}
+.ticket.tbd .stub{border-color:#6a6066}
+.ticket.tbd .stub b{color:var(--mute)}
+.tl{columns:2 260px;column-gap:40px}
+.mon{break-inside:avoid;margin-bottom:22px}
+.mon h4{font-family:"Nanum Pen Script",cursive;font-weight:400;font-size:30px;color:var(--rose2);margin:0 0 2px}
+.mon a{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-decoration:none;transform-origin:left center;border-radius:8px}
+.mon .d{font-size:13px;color:var(--mute)}
+.mon .t{font-weight:600}
+.mon em{display:block;font-style:normal;font-weight:400;font-size:14px;color:var(--mute)}
+.mon .go{font-size:13px;color:var(--rose2);white-space:nowrap}
+.mon a:hover,.mon a:focus-visible{background:#1f1a20}
+@media(prefers-reduced-motion:no-preference){.mon a{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}.mon a:hover,.mon a:focus-visible{transform:scale(1.05);position:relative;z-index:1;box-shadow:0 10px 26px rgba(0,0,0,.55);padding-left:8px}}
+/* official */
+.stl{border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:12em minmax(0,1fr) 6em;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.st .when{color:var(--mute);font-size:14px}
+.st h3{font-size:clamp(22px,2.6vw,32px)}
+.st.gold h3{font-size:clamp(28px,3.6vw,46px)}
+.st.gold h3:after{content:"공식";font-family:"IBM Plex Sans KR",sans-serif;font-size:12px;font-weight:700;vertical-align:.9em;margin-left:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--rose);color:var(--rose2)}
+.st p{margin:6px 0 0;color:#c9c0c5;font-size:15px}
+.st .go{text-align:end;font-size:14px;color:var(--rose2)}
+@media(prefers-reduced-motion:no-preference){a.st{transition:transform .18s ease,padding .18s ease}a.st:hover,a.st:focus-visible{transform:translateX(10px)}}
+/* recap */
+.recap{position:relative;overflow:hidden;background:var(--bg2)}
+.recap .big{position:absolute;right:-.06em;bottom:-.36em;font-family:"Black Han Sans",sans-serif;font-size:clamp(160px,30vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(224,88,138,.28);pointer-events:none}
+.recap .wrap{position:relative}
+.recap .row{display:flex;flex-wrap:wrap;gap:14px 40px;margin:26px 0}
+.recap .row div{font-size:14px;color:var(--mute)}
+.recap .row b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(30px,4vw,48px);color:var(--ink)}
+.recap .note{font-size:13px;color:var(--mute);margin:0 0 22px}
+/* sns */
+.sns a{display:block;text-decoration:none;padding:22px 0;border-bottom:1px solid var(--line)}
+.sns b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(40px,7vw,88px);line-height:1}
+.sns .arr{color:var(--rose);font-size:.6em;vertical-align:.25em}
+.sns span{color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.sns b{transition:transform .2s ease}.sns a:hover b,.sns a:focus-visible b{transform:translateX(14px)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{max-width:60em;margin:0 0 8px}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.best figure{margin:0}
+.best figure:nth-child(1){transform:rotate(-1.2deg)}
+.best figure:nth-child(2){transform:rotate(1.2deg);margin-top:40px}
+.best figcaption{margin-bottom:10px;color:var(--mute);font-size:15px}
+.best figcaption b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--ink);margin-right:10px}
+.best figcaption .pen{margin-left:8px;font-size:22px}
+.best blockquote.twitter-tweet{margin:0;padding:22px;border:1px dashed #5a5056;border-radius:16px;min-height:200px}
+.best blockquote.twitter-tweet a{color:var(--rose2)}
+.best .twitter-tweet-rendered{margin:0!important}
+@media(max-width:860px){.best figure:nth-child(2){margin-top:0}}
+.face .ph{position:absolute;inset:0}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.face{height:220px!important}
+.face .q{pointer-events:none;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.6));padding:14px 0 4px;bottom:0!important}
+.shot{display:block;text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1a171c;min-height:120px}
+.shot img{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:center 25%}
+.shot span{display:block;padding:12px 16px;font-size:14px;color:var(--rose2)}
+@media(prefers-reduced-motion:no-preference){.shot{transition:transform .2s ease}.shot:hover,.shot:focus-visible{transform:scale(1.02)}}
+.x{}
+@media(max-width:860px){.strap{display:none}.stage{padding-top:30px!important}.hero,.about,.cos,.sch{grid-template-columns:1fr}.hero{min-height:0}.stage{padding-top:80px}.badge .pen{left:0;bottom:-40px}.sch .side{position:static}.nums div:nth-child(2),.nums div:nth-child(4){margin-top:0}.st{grid-template-columns:1fr;gap:4px}.st .go{text-align:start}}
+@media(max-width:480px){.games li{grid-template-columns:7em minmax(0,1fr) 2em}.ticket{grid-template-columns:5.6em minmax(0,1fr)}.ticket .stub b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="사이트 메뉴">
+ <div class="wrap">
+  <a class="logo" href="#top">미우뮤</a>
+  <div class="links">
+   <a href="#about">소개</a><a href="#cos">코스</a><a href="#schedule">일정</a><a href="#official">공식 활동</a><a href="2026/index.html">2026 정산</a><a href="#sns">SNS</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band" id="top">
+ <div class="wrap hero">
+  <div>
+   <span class="pen note1">팬이 만든 비공식 홈페이지예요 ♡</span>
+   <h1>미우뮤</h1>
+   <p class="sub">니케의 <b>슈엔</b>부터 BLEACH의 <b>루키아</b>까지. 서코부터 게임사 공식 부스까지 다니는 코스플레이어 미우뮤의 소개, 코스, 일정을 한곳에 모았어요.</p>
+   <div class="cta"><a class="btn" href="2026/index.html">2026 연말정산 보기</a><a class="lnk" href="#schedule">다가오는 일정 →</a></div>
+  </div>
+  <div class="stage">
+   <div class="strap"></div>
+   <div class="badge">
+    <div class="top"><span>COSPLAYER</span><span>FAN PASS</span></div>
+    <div class="face"><i class="h"></i><i class="k"></i><i class="r"></i><a href="https://x.com/miumyu_cosplay/status/2105820638430859317" target="_blank" rel="noopener" class="ph"><img src="https://pbs.twimg.com/media/HTlgsV_aIAAbV9e?format=jpg&amp;name=900x900" alt="미우뮤의 산드로네 코스프레, 호요랜드 2026 (X 원문 이미지)" referrerpolicy="no-referrer" onerror="this.remove()"></a><i class="q">산드로네 · 사진 출처 X @miumyu_cosplay</i></div>
+    <div class="name">미우뮤</div>
+    <dl><dt>X</dt><dd>@miumyu_cosplay</dd><dt>부계</dt><dd>밍뮤 @miumyu_3rd</dd></dl>
+    <div class="bc"></div>
+    <span class="pen">누르면 X 원문으로!</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="marq" id="marq" aria-label="2026년에 입은 캐릭터 이름 띠"></div>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <h2>미우뮤는<br>이런 코스어</h2>
+   <p>한국에서 활동하는 코스플레이어예요. X는 2022년 11월에 시작했어요.</p>
+   <p>니케·붕괴3rd·스타레일·명조·원신·FGO처럼 서브컬처 게임 캐릭터를 주로 입어요. 2026년에는 호요랜드, AGF 스텔라 소라 부스, FGO 공식방송에도 섰어요.</p>
+   <p>부계정 <b>밍뮤</b>에서는 BLEACH 덕질, 가챠 인증, 행사 당일 실시간 위치 공지가 올라와요.</p>
+   <span class="pen">행사 당일엔 부계를 확인하세요 →</span>
+  </div>
+  <div class="nums">
+   <div><span class="disp">83,659</span><b>X 팔로워</b><small>본계, 2026년 12월 14일 기준</small></div>
+   <div><span class="disp">44벌</span><b>2026년 코스</b><small>사진작가 글과 본인 글로 확인</small></div>
+   <div><span class="disp">33회</span><b>2026년 행사·출연</b><small>팝업·해외 행사 포함</small></div>
+   <div><span class="disp">니케</span><b>가장 많이 입은 게임</b><small>2026년 7벌. 2월엔 미우뮤 X 슈엔 굿즈도 나왔어요</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cos" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2>니케가 1등, 장르는 넓게</h2>
+  <p class="lead">2026년 본계 사진 글 중 게임 태그나 캐릭터 이름이 적힌 글을 게임별로 나눴어요.</p>
+  <div class="cos">
+   <ol class="games" id="games" aria-label="게임별 사진 글 수"></ol>
+   <div>
+    <div class="chars-h"><h3>2026년에 입은 캐릭터</h3><span class="pen">44벌!</span></div>
+    <p class="lead" style="margin-bottom:12px;font-size:15px">사진작가 글과 본인 글로 확인된 44벌을 처음 입은 순서로 놓았어요. 행사에서 입은 건 행사 날짜, 행사가 없으면 첫 사진 글 날짜 기준이에요. 큰 글씨는 공식방송·공식 부스에서 입은 코스예요.</p>
+    <div class="chars" id="chars"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="schedule">
+ <div class="wrap sch">
+  <div class="side">
+   <h2>다음엔<br>여기서 만나요</h2>
+   <p class="lead">본계·부계 공지 기준이에요. 일정은 바뀔 수 있으니 가기 전에 꼭 X 공지를 확인해 주세요.</p>
+   <div id="next"></div>
+  </div>
+  <div>
+   <div class="chars-h"><h3 style="font-size:28px">2026년 지나간 행사</h3><span class="pen">누르면 그날 사진이 있는 X 글로 가요</span></div>
+   <div class="tl" id="tl"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="official" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2>공식 무대와 큰 행사</h2>
+  <p class="lead">게임사 공식 행사와 해외 행사에 나간 자리들이에요.</p>
+  <div class="stl" id="cards"></div>
+ </div>
+</section>
+
+<section class="band recap" id="recap">
+ <div class="big" aria-hidden="true">2026</div>
+ <div class="wrap">
+    <h2 style="margin-top:8px">2026 연말정산</h2>
+  <p class="lead" style="margin:0">최고 반응 글, 본계와 부계 비교, 월별 그래프, 2027년 미리보기까지 카드로 넘겨 보는 1년 정산서예요.</p>
+  <div class="row"><div><b>44벌</b>코스</div><div><b>519개</b>본계 원글</div><div><b>11,803,621</b>본계 조회수</div><div><b>서코</b>많이 간 행사 1등</div></div>
+  <p class="note">글 수는 2026.1.1~12.13, 조회수는 12월 14일 기준</p>
+  <a class="btn" href="2026/index.html">연말정산 보러 가기</a>
+ </div>
+</section>
+
+<section class="band" id="sns">
+ <div class="wrap">
+  <h2>미우뮤 찾아가기</h2>
+  <p class="lead">사진과 최신 소식은 본인 계정에서 확인해 주세요.</p>
+  <div class="sns" id="snsList"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>이 페이지는 팬이 만든 비상업·비공식 소개 페이지이며, 미우뮤 본인이나 소속 행사·게임사와 관계가 없어요. 출입증의 산드로네 사진은 파일로 저장하지 않고 미우뮤 본인 X 글의 이미지를 X 서버에서 바로 불러와요. 그 밖에는 사진을 쓰지 않았고, 모든 글은 X 원문 링크로 연결돼요.</p>
+  <p>숫자는 X 공개 글 기준이에요. 마지막 정리: 2026년 12월 14일.</p>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X='https://x.com/miumyu_cosplay/status/';
+
+/* 다가오는 일정: [날짜(크게), 요일 등 작은 글씨, 행사명, 설명, 미정 여부] */
+const next=[
+ ['12.19','토~일','BEAVER ROCKS','12월 19~20일. 부계 일정 공지 기준.',false],
+ ['2027','미정','2027년 일정','아직 확정 공지가 없어요. 공지가 뜨면 여기에 추가할게요.',true]
+];
+document.getElementById('next').innerHTML=next.map(e=>`<div class="ticket${e[4]?' tbd':''}"><div class="stub"><b>${esc(e[0])}</b><small>${esc(e[1])}</small></div><div class="body"><h3>${esc(e[2])}</h3><p>${esc(e[3])}</p></div></div>`).join('');
+
+const games=[['니케',21],['FGO·타입문',19],['BLEACH',17],['명일방주·엔드필드',17],['붕괴3rd',16],['원신',15],['스타레일',14],['명조',11],['이환',6],['블루 아카이브',4]];
+const gm=games[0][1];
+document.getElementById('games').innerHTML=games.map((g,i)=>`<li${i===0?' class="top"':''}><span class="nm">${esc(g[0])}</span><span class="ln"><i style="width:${g[1]/gm*100}%"></i></span><b>${g[1]}</b></li>`).join('');
+
+const chars=['카멜리아 (명조)','콜롬비나 (원신)','치사 (명조)','루파 (명조)','골드치즈 쿠키 (쿠키런)','리버렐리오 (니케)','유노 (명조)','스파키 (스타레일)','엘리시아 진아·인간의 율자 (붕괴3rd)','율자 제레 (붕괴3rd)','브로냐 (붕괴3rd)','C.I.E.L (FGO)','가넷 (이터널 리턴)','민트 사복 (니케)','펠리카 (엔드필드)','스파클 (스타레일)','자스민 (알라딘)','슈발리에 (루나: 월영의 전쟁)','에이메스 (명조)','슈엔 인기투표 ver (니케)','알트리아 캐스터 (FGO)','엘 페일 (DJMAX)','민트 아이돌 (니케)','모르간 (FGO)','진천우 (엔드필드)','완·매 (스타레일)','야호다 (원신)','아케미 호무라 (마도카☆마기카)','니샤 (이환)','슈엔 수영복 (니케)','루키아 백하벌 (BLEACH)','산드로네 (원신)','소이퐁 (BLEACH)','데스테리 (붕괴3rd)','모더니아 메이드 (니케)','블레이즈벨 (카오스 제로 나이트메어)','아키타입:어스 (FGO)','신데렐라 (니케)','AN-94 바니 (소녀전선)','프란체스카 (FSF)','치토세 (스텔라 소라)','아오코 (마법사의 밤)','앨리스 (마법사의 밤)','데니아 (명조)'];
+const hi=new Set(['C.I.E.L (FGO)','산드로네 (원신)','치토세 (스텔라 소라)']);
+const cd=['1.4','1.17','1.18','1.25','1.31','2.7','2.8','2.21','2.22','3.14','3.15','4.4','4.11','4.18','4.24','4.26','5.5','5.23','5.31','6.27','6.28','7.4','7.5','7.17','7.18','7.25','7.26','8.15','8.21','8.29','8.29','10.2','10.10','10.31','10.31','11.6','11.14','11.28','11.28','12.2','12.4','12.11','12.11','12.13'];
+document.getElementById('chars').innerHTML=chars.map((c,i)=>{const m=c.match(/^(.*) \((.*)\)$/),mo=cd[i].split('.')[0],nm=i===0||cd[i-1].split('.')[0]!==mo;return `${nm?`<i class="cm">${mo}월</i>`:''}<span class="${hi.has(c)?'hi':''}">${esc(m[1])}<small>${esc(m[2])}</small></span>`}).join('');
+document.getElementById('marq').innerHTML=[0,1].map(k=>`<div${k?' aria-hidden="true"':''}>${chars.map(c=>`<span>${esc(c.replace(/ \(.*\)$/,''))}</span>`).join('')}</div>`).join('');
+
+const tl=[
+ ['1월 4일','띵조카페 · 카멜리아','2007727680058474828'],['1월 17일','원신 퀴즈쇼 · 콜롬비나','2012476212506214521'],['1월 18일','마텐데 · 치사','2012758691213410720'],['1월 25일','띵조 캠퍼스위크 · 루파','2015375172556173353'],['1월 31일~2월 1일','쿠키런 킹덤 5주년 페스티벌 · 골드치즈','2017928971669901629'],['2월 7~8일','베이징 IJOY · 리버렐리오·유노','2020453056941322303'],['2월 21~22일','일러스타 페스 10 · 스파키·엘리시아','2025134970550026621'],['3월 14~15일','서울코믹월드 · 율자 제레·브로냐','2033107659780727256'],['4월 4일','FGO 공식방송 · C.I.E.L','2040435766674038817'],['4월 11~12일','이터널 리턴 팝업 · 가넷','2043259698774954146'],['4월 24~25일','엔드필드 GS25 팝업 · 펠리카','2047514813321150631'],['4월 26일','스타레일 패션 퍼레이드 · 스파클','2048408659747918209'],['5월 5일','김포 어린이날 행사 · 자스민','2053453677344821700'],['5월 23~24일','플레이엑스포 · 슈발리에','2058001714473779485'],['5월 31일','띵조 페스티벌 · 에이메스','2061053101772353725'],['6월 27~28일','acosta! 서울 · 슈엔·알트리아 캐스터','2070814455865446429'],['7월 4일·11일','DJMAX 팝업 · 엘 페일','2073275859256135788'],['7월 5일','COSCON · 민트 사복·아이돌','2075084316418441548'],['7월 18~19일','서울코믹월드 · 진천우','2078355101400568272'],['7월 25~26일','상하이 搭界INZONE · 완·매·야호다','2080952728411627694'],['8월 15~16일','서울코믹월드 · 호무라','2088478424348381552'],['8월 21~23일','GGX 이환 PC바캉스 · 니샤','2091489711554736356'],['8월 29~30일','일러스타 페스 13 · 슈엔 수영복·루키아','2093934470256861197'],['9월 11~13일','엔드필드 X 갤럭시 스토어 · 펠리카','2099100139302564308'],['10월 2~5일','호요랜드 · 산드로네','2107073901130133898'],['10월 10일','일러스타 페스 14 · 소이퐁','2108882901131743737'],['10월 31일','붕괴3rd 콜라보 카페 · 데스테리','2116523632772231550'],['10월 31일','니케 4주년 용산 · 모더니아','2116475559375217090'],['11월 6~8일','카제나 콜라보 카페 · 블레이즈벨','2118964328842101051'],['11월 14일','네코비무 · 아키타입:어스','2121552021295972509'],['11월 28~29일','플래툰 컨벤션 · AN-94·신데렐라','2126589506992419074'],['12월 4~6일','AGF · 치토세','2129530106049704265'],['12월 13일','서울코믹월드 · 데니아','2132022722972831789']
+];
+const byM={};tl.forEach(t=>{const m=t[0].split('월')[0];(byM[m]=byM[m]||[]).push(t)});
+document.getElementById('tl').innerHTML=Object.keys(byM).map(m=>`<div class="mon"><h4>${m}월</h4>${byM[m].map(t=>{const [name,who]=t[1].split(' · ');return `<a href="${X+t[2]}" target="_blank" rel="noopener"><span class="d">${esc(t[0].replace(/^\d+월 /,''))}</span><span class="t">${esc(name)}${who?`<em>${esc(who)}</em>`:''}</span><span class="go">사진 ↗</span></a>`}).join('')}</div>`).join('');
+
+const cards=[
+ ['gold','2026년 12월 4~6일','AGF 2026 스텔라 소라 부스','치토세로 사흘 출연.','2129530106049704265'],
+ ['gold','2026년 10월 2~5일','호요랜드 2026','원신 산드로네로 나흘 동안 출연.','2105820638430859317'],
+ ['gold','2026년 4월 4일','FGO 공식방송 Vol.20','수수께끼의 대행자 C.I.E.L로 공식방송에 등장.',''],
+ ['','2026년 6월 27~28일','acosta! 서울 부스 참가','부스 참가자로 공식 소개되고, 밍뮤 부스를 열었어요.',''],
+ ['','2026년 2월 · 7월','중국 행사','베이징 IJOY와 상하이 搭界INZONE에 출연.',''],
+ ['','2026년 1월 31일~2월 1일','쿠키런: 킹덤 5주년 페스티벌','골드치즈 쿠키로 이틀 출연.','2017486778601799698']
+];
+document.getElementById('cards').innerHTML=cards.map(c=>{const inner=`<span class="when">${esc(c[1].replace('2026년 ',''))}</span><div><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p></div><span class="go">${c[4]?'X 원문 ↗':''}</span>`;return c[4]?`<a class="st${c[0]?' gold':''}" href="${X+c[4]}" target="_blank" rel="noopener">${inner}</a>`:`<div class="st${c[0]?' gold':''}">${inner}</div>`}).join('');
+
+const sns=[
+ ['X 본계','@miumyu_cosplay','https://x.com/miumyu_cosplay','코스 사진, 행사 공지'],
+ ['X 부계 밍뮤','@miumyu_3rd','https://x.com/miumyu_3rd','일상, 덕질, 행사 당일 실시간 위치'],
+ ['Instagram','@miumyu_cosplay','https://www.instagram.com/miumyu_cosplay/','이벤트 공지는 인스타 공지방']
+];
+document.getElementById('snsList').innerHTML=sns.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener"><b>${esc(s[0])} <span class="arr">↗</span></b><span>${esc(s[1])} · ${esc(s[3])}</span></a>`).join('');
+}
+</script>
+</body>
+</html>

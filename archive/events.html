@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행사 · 미우뮤로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ev{padding-top:30px}
+.list .m a{color:var(--rose2)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="logo" href="./">미우뮤로그</a><div class="links"><a href="timeline.html">코스 타임라인</a><a href="events.html" aria-current="page">행사</a><a href="records.html">글 기록</a><a href="../">팬 홈페이지</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1>행사</h1>
+<p class="sub">코스를 입고 다녀온 행사를 날짜순으로 모았어요. 행사마다 그날 입은 캐릭터가 함께 나와요.</p>
+<div class="stats" id="yearStats"></div>
+</header>
+<main id="evs"></main>
+<footer class="foot">
+<p>팬이 만든 비공식 기록 · <span data-base></span> · 본계 <a href="https://x.com/miumyu_cosplay">@miumyu_cosplay</a> 글 기준</p>
+<p>코스 타임라인에 기록된 착용 가운데 행사 이름이 있는 것만 모았어요. 같은 행사를 며칠 이어서 갔으면 한 번으로 셌어요. 광고 촬영은 넣지 않았어요.</p>
+</footer>
+</div>
+<script src="assets/cos.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/events.js"></script>
+<script>
+const E=eventList();
+const years=[...new Set(E.map(e=>e.d.slice(0,4)))];
+yearStats.innerHTML=`<div class="r"><b>${E.length}</b><span>전체 행사</span></div>`+years.map(y=>`<div><b>${E.filter(e=>e.d.startsWith(y)).length}</b><span>${y}년</span></div>`).join("");
+const range=e=>e.d===e.d2?md(e.d):md(e.d)+"~"+(e.d.slice(5,7)===e.d2.slice(5,7)?(+e.d2.slice(8)):md(e.d2));
+evs.innerHTML=years.map(y=>{
+  const ys=E.filter(e=>e.d.startsWith(y));
+  return `<section class="ev" id="y${y}"><h2 class="year-h">${y}<small>${ys.length}회</small></h2><ul class="list">`+ys.map(e=>{
+    const seen=new Set();const cs=e.cs.filter(c=>!seen.has(c.c)&&seen.add(c.c));
+    return `<li><span class="d">${range(e)}</span><span class="t">${esc(e.e)}</span><span></span><span class="m">${cs.map(c=>c.id?`<a href="${X(c.id)}" target="_blank" rel="noopener">${esc(c.c)}</a>`:esc(c.c)).join(" · ")}</span></li>`;
+  }).join("")+`</ul></section>`;
+}).join("");
+</script>
+</body>
+</html>

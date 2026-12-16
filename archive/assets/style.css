@@ -1,0 +1,76 @@
+/* 미우뮤로그 공통 스타일 — 차분한 어두운 바탕 + 로즈 한 색 */
+:root{color-scheme:dark;--bg:#100e11;--bg2:#17141a;--bg3:#1f1b22;--ink:#eee8ea;--mute:#9c9499;--rose:#e0588a;--rose2:#f0a0bd;--line:rgba(255,255,255,.12);--tape:rgba(232,214,190,.55)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.pen{font-family:"Nanum Pen Script",cursive;color:var(--rose2);font-size:24px;line-height:1.15}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:max(5vw,16px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 상단 메뉴 */
+nav.top{position:sticky;top:0;z-index:9;background:rgba(16,14,17,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:4px 14px;padding-block:6px;flex-wrap:wrap}
+nav.top .logo{font-family:"Nanum Pen Script",cursive;font-size:30px;text-decoration:none;margin-right:auto}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{flex:none;text-decoration:none;color:var(--mute);padding:8px 10px;min-height:44px;display:flex;align-items:center;font-size:15px}
+nav.top .links a:hover{color:var(--ink)}
+nav.top .links a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px var(--rose)}
+
+/* 머리말 */
+header.page{padding-block:clamp(44px,7vw,96px) 24px}
+header.page h1{font-size:clamp(48px,10vw,112px);letter-spacing:-.01em}
+header.page h1 span{color:var(--rose)}
+header.page .sub{margin:16px 0 0;color:var(--mute);max-width:38em}
+.tape{position:relative;display:inline-block;margin-top:24px;padding:14px 20px;background:var(--bg2);transform:rotate(-1.5deg)}
+.tape:before{content:"";position:absolute;top:-10px;left:22px;width:70px;height:20px;background:var(--tape);transform:rotate(-4deg)}
+
+/* 숫자 */
+.stats{display:flex;flex-wrap:wrap;gap:22px 48px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.stats div b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1;font-variant-numeric:tabular-nums}
+.stats div span{color:var(--mute);font-size:14px}
+.stats div.r b{color:var(--rose)}
+
+/* 구역 */
+section.blk{padding-top:clamp(48px,7vw,88px)}
+section.blk>h2{font-size:clamp(30px,5vw,46px);margin-bottom:6px}
+section.blk>.note{color:var(--mute);font-size:14px;margin:0 0 18px}
+.year-h{font-family:"Black Han Sans",sans-serif;font-size:clamp(52px,9vw,90px);color:transparent;-webkit-text-stroke:1px var(--rose2);position:sticky;top:58px;z-index:1;background:linear-gradient(var(--bg) 70%,transparent);padding:4px 0 10px;line-height:1.05;margin:0}
+.year-h small{font-family:"Nanum Pen Script",cursive;font-size:28px;-webkit-text-stroke:0;color:var(--mute);margin-left:12px}
+
+/* 목록 */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.list .d{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.list .t{font-weight:700;font-size:18px;text-decoration:none}
+.list a.t:hover{color:var(--rose2)}
+.list .m{grid-column:2/4;color:var(--mute);font-size:14px}
+.list .n{color:var(--rose);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 바로가기 */
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
+.go a{display:block;padding:22px 20px 26px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.go a b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px}
+.go a span{color:var(--mute);font-size:14px}
+.go a:hover b{color:var(--rose2)}
+.go a i{font-style:normal;color:var(--rose)}
+
+/* 가로 막대 */
+.hbars{list-style:none;margin:0;padding:0}
+.hbars li{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 40px;gap:12px;align-items:center;padding:5px 0}
+.hbars .lab{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbars .bar{height:12px;background:var(--rose);border-radius:0 4px 4px 0}
+.hbars .val{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+
+/* 버튼 */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}
+.ctrl button{font:inherit;font-size:15px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.ctrl button[aria-pressed=true]{color:var(--bg);background:var(--rose2);border-color:var(--rose2)}
+
+/* 꼬리말 */
+footer.foot{margin-top:90px;padding-block:34px 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer.foot p{margin:4px 0}
+
+@media (max-width:560px){.list li{grid-template-columns:58px minmax(0,1fr)}.list .n{grid-column:2/3}.list .m{grid-column:2/3}.hbars li{grid-template-columns:96px minmax(0,1fr) 34px}}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미우뮤로그</title>
+<meta name="description" content="코스플레이어 미우뮤의 코스와 행사를 날짜순으로 모은 팬 기록장 (비공식)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 clamp(28px,5vw,64px)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="logo" href="./" aria-current="page">미우뮤로그</a><div class="links"><a href="timeline.html">코스 타임라인</a><a href="events.html">행사</a><a href="records.html">글 기록</a><a href="../">팬 홈페이지</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1>미우뮤<span>로그</span></h1>
+<p class="sub">코스플레이어 미우뮤가 입은 캐릭터와 다녀온 행사를 날짜순으로 모아 두는 팬 기록장이에요.</p>
+<div class="tape pen" id="firstNote"></div>
+<div class="stats">
+<div><b id="sN"></b><span>입은 캐릭터</span></div>
+<div><b id="sW"></b><span>작품</span></div>
+<div class="r"><b id="sD"></b><span>두 번 이상 입은 캐릭터</span></div>
+<div><b id="sDays"></b><span>첫 코스부터 지난 날</span></div>
+</div>
+</header>
+
+<section class="blk" aria-labelledby="h-go">
+<h2 id="h-go" class="sr">둘러보기</h2>
+<div class="go">
+<a href="timeline.html"><b>코스 타임라인</b><span>처음 입은 날 순서 · <i id="goN"></i>명</span></a>
+<a href="events.html"><b>행사</b><span>코스를 입고 다녀온 행사 · <i id="goE"></i>회</span></a>
+<a href="records.html"><b>글 기록</b><span>X 본계·부계, 인스타그램 달별 글 수</span></a>
+</div>
+</section>
+
+<div class="two">
+<section class="blk" aria-labelledby="h-new">
+<h2 id="h-new">최근에 처음 입은</h2>
+<p class="note">새로 입은 캐릭터 6명</p>
+<ul class="list" id="newList"></ul>
+</section>
+<section class="blk" aria-labelledby="h-top">
+<h2 id="h-top">가장 많이 입은</h2>
+<p class="note">날짜로 확인된 착용 횟수</p>
+<ul class="list" id="topList"></ul>
+</section>
+</div>
+
+<section class="blk" aria-labelledby="h-work">
+<h2 id="h-work">작품별 캐릭터 수</h2>
+<p class="note">캐릭터가 3명 이상인 작품</p>
+<ul class="hbars" id="workBars"></ul>
+</section>
+
+<footer class="foot">
+<p>팬이 만든 비공식 기록 · <span data-base></span> · 본계 <a href="https://x.com/miumyu_cosplay">@miumyu_cosplay</a> 글 기준</p>
+<p>사진은 싣지 않아요. 각 항목은 미우뮤 본인의 X 글로 연결돼요.</p>
+</footer>
+</div>
+<script src="assets/cos.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/events.js"></script>
+<script>
+const works={};T.forEach(r=>{if(r[2])works[r[2]]=(works[r[2]]||0)+1});
+const f=T[0];
+firstNote.textContent="첫 코스 · "+ymd(f[0])+" "+f[3]+" "+f[1];
+sN.textContent=goN.textContent=T.length;
+sW.textContent=Object.keys(works).length;
+sD.textContent=T.filter(r=>r[5].length).length;
+sDays.textContent=Math.round((Date.parse(BASE)-Date.parse(f[0]))/864e5);
+// 행사 수는 events.html과 같은 규칙
+goE.textContent=eventList().length;
+const item=(r,right)=>`<li><span class="d">${ymd(r[0])}</span><a class="t" href="${X(r[4])}" target="_blank" rel="noopener">${esc(r[1])}</a>${right}<span class="m">${esc(r[2]||"")}${r[3]?" · "+esc(r[3]):""}</span></li>`;
+newList.innerHTML=T.slice(-6).reverse().map(r=>item(r,"<span></span>")).join("");
+topList.innerHTML=[...T].sort((a,b)=>wears(b)-wears(a)||a[0].localeCompare(b[0])).slice(0,6).map(r=>item(r,`<span class="n">×${wears(r)}</span>`)).join("");
+const wl=Object.entries(works).filter(w=>w[1]>=3).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko"));
+const max=wl[0][1];
+workBars.innerHTML=wl.map(([w,n])=>`<li title="${esc(w)} ${n}명"><span class="lab">${esc(w)}</span><span class="bar" style="width:${n/max*100}%"></span><span class="val">${n}</span></li>`).join("");
+</script>
+</body>
+</html>

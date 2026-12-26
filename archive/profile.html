@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk=' 'sha256-tMsctVRMOqp1n39Tze96pzH2UbF8Amy4t9wjf6e0WBA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>미우뮤 프로필 · 미우뮤 로그</title>
+<meta name="claude:search" content="코스플레이어 미우뮤가 X에 직접 쓴 글을 바탕으로 정리한 프로필 페이지. 활동명과 애칭, 생일과 키, 나이대(20세 이상), 좋아하는 작품 BLEACH, 코스 시작 시기, 계정, 팔로워 달성 기록, 해외·게임사 부스 활동, 지금까지의 코스 기록 숫자가 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:6px}
+.card dl{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.card dt{color:var(--mute);font-size:14px;margin-bottom:4px}
+.card dd{margin:0;font-weight:700;font-size:18px;font-synthesis:weight}
+.card dd small{font-synthesis:none}
+.card dd small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.likes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.likes li{padding:14px 18px;border:1px solid var(--line);border-radius:12px}
+.likes b{display:block;font-size:17px;margin-bottom:2px}
+.likes span{color:var(--mute);font-size:15px}
+.likes a{white-space:nowrap}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<style>
+/* 프로필 글씨 조금 진하고 두껍게 */
+body[data-page=profile]{--ink:#24150c;--mute:#4e3a2c}
+body[data-page=profile]>div.wrap{-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+</style>
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="profile">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html" aria-current="page">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="PROFILE">미우뮤 <span>프로필</span></h1>
+<p class="sub">칸마다 원래 글로 가는 링크를 달았어요. 2025년 전 기록은 사진 링크X.</p>
+<div class="stats">
+<div class="r"><b id="pN"></b><span>입은 캐릭터</span></div>
+<div><b id="pW"></b><span>착용 기록</span></div>
+<div><b id="pS"></b><span>작품</span></div>
+<div><b id="pE"></b><span>다녀온 행사</span></div>
+</div>
+</header>
+
+<section class="blk" aria-labelledby="h-basic">
+<h2 id="h-basic" class="ttl" data-en="Profile">기본 정보</h2>
+<div class="card">
+<dl><dt>활동명</dt><dd>미우뮤 (miumyu)<small><a href="https://x.com/miumyu_cosplay/status/1875116718450003984" target="_blank" rel="noopener">X 글</a></small></dd></dl>
+<dl><dt>코스 시작</dt><dd>2022년 11월</dd></dl>
+<dl><dt>생일</dt><dd>12월 17일<small><a href="https://x.com/miumyu_cosplay/status/2001178491061198968" target="_blank" rel="noopener">X 글</a></small></dd></dl>
+<dl><dt>키</dt><dd>162cm <span style="font-size:.6em;font-weight:500;white-space:nowrap">(절대 163cm아님)</span></dd></dl>
+<dl><dt>나이</dt><dd>20⬆<small><a href="https://x.com/miumyu_cosplay" target="_blank" rel="noopener">본계 프로필</a></small></dd></dl>
+<dl><dt>좋아하는 작품</dt><dd>BLEACH (블리치)<small><a href="https://x.com/miumyu_cosplay/status/2128439688512119295" target="_blank" rel="noopener">X 글</a></small></dd></dl>
+<dl><dt>첫 코스 기록</dt><dd id="pFirst"></dd></dl>
+<dl><dt>계정</dt><dd>X 본계 · 부계 밍뮤 · 인스타그램<small><a href="https://x.com/miumyu_cosplay" target="_blank" rel="noopener">@miumyu_cosplay</a> · <a href="https://x.com/miumyu_3rd" target="_blank" rel="noopener">@miumyu_3rd</a> · <a href="https://www.instagram.com/miumyu_cosplay/" target="_blank" rel="noopener">인스타 @miumyu_cosplay</a></small></dd></dl>
+<dl><dt>X 팔로워</dt><dd>본계 83,836 · 부계 8,342<small>2026년 12월 16일 기준</small></dd></dl>
+</div>
+</section>
+
+<section class="blk" aria-labelledby="h-road">
+<h2 id="h-road" class="ttl" data-en="History">걸어온 길</h2>
+<ul class="list" id="road"></ul>
+</section>
+
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+<p>생일, 키, 나이대는 본인이 X에 직접 밝힌 것만 적었습니다. 본명, 정확한 나이, 사는 곳, 학교, 직장, 건강처럼 개인을 알아볼 수 있는 정보와 사생활은 넣지 않습니다.</p>
+</footer>
+</div>
+<script src="assets/cos.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/events.js"></script>
+<script>
+{
+const S="https://x.com/miumyu_cosplay/status/";
+const n=x=>x.toLocaleString("ko-KR");
+const wearN=T.reduce((a,r)=>a+1+r[5].length,0);
+const works={};T.forEach(r=>{if(r[2])works[r[2]]=(works[r[2]]||0)+1});
+pN.textContent=n(T.length);pW.textContent=n(wearN);pS.textContent=n(Object.keys(works).length);pE.textContent=n(eventList().length);
+const f=T.reduce((a,r)=>r[0]<a[0]?r:a,T[0]);
+pFirst.innerHTML=`${esc(f[1])} (${esc(f[2])})<small>${ymd(f[0])}${f[3]?" "+esc(f[3]):""}${f[4]?` · <a href="${X(f[4])}" target="_blank" rel="noopener">X 글</a>`:""}</small>`;
+const road=[
+ ["2023.11","코스 1년","'코스 시작한지 이제 1년, 중간에 반년은 쉬었지만'이라고 썼어요.",""],
+ ["2024.4","잡지 표지","아이러브PC방 월간지 4월호 표지 모델이 됐고, 51쪽에 인터뷰가 실렸어요.",""],
+ ["2024.4","X 팔로워 1만","",""],
+ ["2024.5","부스 굿즈 매진","일러스타 페스 Cosis 부스에서 낸 굿즈가 다 팔렸다고 알렸어요.",""],
+ ["2024.7","인스타 팔로워 1만","",""],
+ ["2024.8","첫 해외 행사","대만 Fancy Frontier 43에 Cosis 부스로 참여했어요. 본인이 '첫 국외행사'라고 썼어요.",""],
+ ["2024.9","X 팔로워 3만","기념으로 아크릴·포토카드 나눔 이벤트를 열었어요.",""],
+ ["2024.11","지스타 2024","인벤 부스에서 굿즈 판매, 체키, 사인회를 했어요.",""],
+ ["2024.12","AGF 2024","에픽세븐 부스에서 만나자고 알렸어요.",""],
+ ["2025.7","X 팔로워 5만 · 6만","5만은 7월 8일, 6만은 7월 18일에 알렸어요.","1946056696268456077"],
+ ["2025.10","상하이 NIKKE 카니발","니케 동인 창작 카니발에 특별 게스트(特邀嘉宾)로 이틀 참가하고, 슈엔으로 나온다고 썼어요.","1978054239084838955"],
+ ["2025.10","인스타 팔로워 6만","","1983750064347738266"],
+ ["2025.11","지스타 2025","유니스 부스에서 루나의 슈발리에로 포토타임, 사인회, 체키를 했어요.","1988514139611033709"],
+ ["2025.12","AGF 2025","FGO 부스에서 사흘 동안 레이디 아발론으로 나갔어요.","1996755039151620150"],
+ ["2026.2","X 팔로워 7만","같은 달에 미우뮤 X 슈엔 굿즈도 냈어요.","2020693641908634001"],
+ ["2026.7","X 팔로워 8만","","2075811207215521915"],
+ ["2026.10","호요랜드 2026","원신 산드로네로 나흘 동안 나갔어요.","2105820638430859317"],
+ ["2026.12","AGF 2026","스텔라 소라 부스에서 사흘 동안 치토세로 나갔어요.","2129530106049704265"]
+];
+document.getElementById("road").innerHTML=road.map(r=>`<li><span class="d">${r[0]}</span>${r[3]?`<a class="t" href="${S+r[3]}" target="_blank" rel="noopener">${esc(r[1])}</a>`:`<span class="t">${esc(r[1])}</span>`}<span class="m">${esc(r[2])}</span></li>`).join("");
+}
+</script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

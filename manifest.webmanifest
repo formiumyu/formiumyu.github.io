@@ -1,0 +1,16 @@
+{
+  "name": "미우뮤 로그",
+  "short_name": "미우뮤 로그",
+  "description": "코스어 미우뮤를 소개하는 팬 페이지",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#fff7ed",
+  "icons": [
+    {"src": "assets/icon/icon-192.png?v=2", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon/icon-512.png?v=2", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/icon/icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

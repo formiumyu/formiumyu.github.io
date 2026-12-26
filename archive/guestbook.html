@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>방명록 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gb{max-width:44em;margin:8px auto 0}
+.gb-demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;padding:10px 12px;border:1.5px dashed #c2410c;border-radius:12px;font-size:14px;color:var(--mute)}
+.gb-me{padding:18px clamp(16px,3vw,24px);border:2px solid #9a3412;border-radius:16px;background:#fff;box-shadow:4px 4px 0 #9a3412}
+.gb-me h3{margin:0 0 10px;font-size:20px;color:#9a3412}
+.gb-note{margin:0 0 12px;font-size:16px;line-height:1.7}
+.gb-small{margin:10px 0 0;font-size:13px;color:var(--mute);line-height:1.6}
+.gb-small a{color:#c2410c}
+.gb-lab{display:block;font-weight:700;margin:0 0 4px}
+.gb-in,.gb-ta{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #fdba74;border-radius:10px;background:#fffaf5;color:inherit}
+.gb-ta{resize:vertical;min-height:84px;line-height:1.6}
+.gb-in:focus,.gb-ta:focus{outline:2px solid #c2410c;outline-offset:1px}
+.gb-agree{margin:14px 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff7ed;font-size:14px}
+.gb-agree-h{margin:0 0 6px;font-weight:700}
+.gb-agree dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.gb-agree dt{color:#9a3412;font-weight:700;white-space:nowrap}
+.gb-agree dd{margin:0;line-height:1.55}
+.gb-chk{display:flex;gap:8px;align-items:center;margin:8px 0 0;font-size:15px;cursor:pointer}
+.gb-chk input{width:18px;height:18px;accent-color:#c2410c}
+.gb-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.gb-row .btn{padding:12px 28px!important}
+.gb-cnt{margin-right:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gb-b,.gb-a{font:inherit;font-size:14px;padding:7px 12px;min-height:36px;border:1.5px solid #fdba74;border-radius:999px;background:#fff;color:#9a3412;cursor:pointer}
+.gb-b:hover,.gb-a:hover{background:#fff7ed}
+.gb-b:disabled,.gb-a:disabled,.btn:disabled{opacity:.55;cursor:default}
+.gb-danger{border-color:#fca5a5;color:#b91c1c}
+.gb-who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.gb-who p{margin:0 auto 0 0}
+.gb-sure{margin:0 0 12px;padding:10px 12px;border:1.5px solid #fca5a5;border-radius:12px;background:#fef2f2;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gb-sure p{margin:0;flex:1 1 100%}
+.gb-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#c2410c;color:#fff;font-size:12px;vertical-align:1px}
+.gb-msg{min-height:1.6em;margin:12px 0 4px;font-size:15px;text-align:center}
+.gb-msg.ok{color:#15803d}.gb-msg.warn,.gb-note.warn{color:#b91c1c}
+.gb-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.gb-it{padding:14px 16px;border:1.5px solid #fed7aa;border-radius:14px;background:#fff}
+.gb-it.by-admin{border-color:#c2410c;background:#fff7ed}
+.gb-it.is-hidden{opacity:.6;border-style:dashed}
+.gb-h{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.gb-nick{color:#9a3412;font-size:16px}
+.gb-h time{font-size:13px;color:var(--mute)}
+.gb-tag{font-size:12px;padding:0 6px;border-radius:6px;background:#fee2e2;color:#b91c1c}
+.gb-body{margin:0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;line-height:1.7;font-size:16px}
+.gb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gb-a{font-size:13px;padding:4px 10px;min-height:32px}
+.gb-rep{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gb-rep .gb-in{flex:1 1 12em;padding:7px 10px;font-size:14px}
+.gb-empty{text-align:center;color:var(--mute);padding:24px 0}
+.gb-more{display:block;margin:16px auto 0}
+.pv{max-width:44em;margin:8px auto 0;font-size:16px;line-height:1.8}
+.pv h2{font-size:22px;margin:28px 0 8px;color:#9a3412}
+.pv ul{margin:0;padding-left:1.2em}
+.pv li{margin:2px 0}
+.pv .draft{padding:10px 14px;border:1.5px dashed #c2410c;border-radius:12px;background:#fff7ed;font-size:14px}
+.pv table{width:100%;border-collapse:collapse;font-size:15px}
+.pv th,.pv td{border:1px solid #fed7aa;padding:8px 10px;text-align:left;vertical-align:top}
+.pv th{background:#fff7ed;white-space:nowrap}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<style>
+@font-face{font-family:"SolPen";src:url("../assets/fonts/nanum-pen-latin.woff2") format("woff2");font-display:swap}
+body header.page p.sol{font-family:"SolPen","Nanum Pen Script",cursive!important;font-weight:400!important;font-size:clamp(88px,14vw,132px);line-height:1;color:#c2410c;-webkit-text-stroke:2.5px #c2410c;paint-order:stroke fill;margin:10px 0 24px;transform:skewX(-20deg)!important}
+</style>
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="guestbook">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html" aria-current="page">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="GUESTBOOK">방명<span>록</span></h1>
+<p class="sub">미우뮤 님께, 그리고 밍나끼리 한마디씩 남겨요. 읽기는 누구나, 쓰기는 구글 로그인 후 닉네임으로.</p>
+</header>
+<section class="blk">
+<div class="gb" id="gb">
+ <div class="gb-me"><p class="gb-note">방명록을 불러오는 중…</p></div>
+ <p class="gb-msg" role="status" aria-live="polite"></p>
+ <ol class="gb-list" aria-label="방명록 글"></ol>
+ <button type="button" class="gb-b gb-more" hidden>더 보기</button>
+</div>
+</section>
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+</footer>
+</div>
+<script src="../assets/poll-config.js"></script>
+<script src="../assets/gb-config.js"></script>
+<script src="../assets/vendor/supabase-2.121.0.js"></script>
+<script src="../assets/guestbook.js" defer></script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

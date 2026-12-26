@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk=' 'sha256-DfGT0sSWERUNRHAMWt55/lpvE7ss3HkB/i0RpBgs/SY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>코스 타임라인 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line)}
+li.it{position:relative;padding:14px 0 14px 18px;border-bottom:1px solid rgba(255,255,255,.05)}
+li.it:before{content:"";position:absolute;left:-27px;top:24px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--mute)}
+li.it.dup:before{background:var(--rose);border-color:var(--rose)}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.row .nm{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.row .intro{font-size:13px;font-weight:700;color:var(--rose);border:1px solid currentColor;border-radius:999px;padding:3px 10px;min-height:28px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.row .intro:hover{background:var(--rose);color:#fff}
+.row .d{color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+.row .c{font-size:clamp(19px,3vw,23px);font-weight:700;text-decoration:none}
+.row .c:hover{color:var(--rose2)}
+.row .c .ext{font-size:13px;color:var(--mute);font-weight:400;margin-left:4px}
+.row .m{grid-column:2/3;color:var(--mute);font-size:14px}
+.row .m i{font-style:normal;color:var(--ink)}
+.badge{font:inherit;font-size:14px;font-weight:700;color:var(--rose);background:none;border:1px solid var(--rose);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.badge[aria-expanded=true]{background:var(--rose);color:var(--bg)}
+.wears{grid-column:2/4;margin:8px 0 0;padding:10px 14px;background:var(--bg2);font-size:14px}
+.wears div{display:flex;gap:12px;padding:3px 0}
+.wears div span:first-child{color:var(--mute);font-variant-numeric:tabular-nums;flex:none;width:86px}
+.wears a{color:var(--rose2)}
+.year,.ev{padding-top:36px}
+.list .m a{color:var(--rose2)}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px}
+.find label{font-weight:700;color:var(--ink);font-synthesis:weight}
+.find input{flex:1 1 220px;max-width:360px;font:inherit;font-size:16px;color:var(--ink);padding:9px 16px;background:#fff;border:1px solid var(--line);border-radius:999px;outline:none}
+.find input:focus{border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 22%,transparent)}
+.find output{font-size:14px;color:var(--mute)}
+.none{padding:28px 0;color:var(--mute)}
+.gal{padding-top:28px}
+.gal-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px}
+.gal-f button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:2px solid #7c2d12;border-radius:999px;background:#fff;color:#7c2d12;cursor:pointer;font-family:"Jua","Gowun Dodum",sans-serif}
+.gal-f button[aria-pressed=true]{background:#c2410c;color:#fff;border-color:#7c2d12}
+.gal-f .cnt{margin-left:6px;font-size:12px;opacity:.8}
+.gal-n{margin:14px 0 18px;color:var(--mute);font-size:14px}.gal-n b{color:var(--ink)}
+.gal-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:34px 22px}
+.gal-c{position:relative;padding-top:26px;min-width:0}
+.gal-t{position:absolute;left:0;top:0;max-width:calc(100% - 10px);padding:4px 14px 3px 10px;border-radius:10px 14px 0 0;background:#c2410c;color:#fff;font-size:14px;line-height:19px;font-family:"Jua","Gowun Dodum",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal-p{aspect-ratio:3/4;border:2px solid #7c2d12;border-radius:0 12px 12px 12px;background:#fff;box-shadow:4px 4px 0 #7c2d12;overflow:hidden;display:grid;place-items:center}
+.gal-p img{display:block;width:100%;height:100%;object-fit:cover}
+.gal-none{display:grid;justify-items:center;gap:10px;color:#c2410c;font-size:14px;font-family:"Jua","Gowun Dodum",sans-serif;opacity:.75}
+.gal-none i{display:block;width:44px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 9' shape-rendering='crispEdges'%3E%3Cg fill='%23c2410c'%3E%3Crect x='3' y='0' width='4' height='1'/%3E%3Crect x='0' y='1' width='11' height='1'/%3E%3Crect x='0' y='2' width='1' height='6'/%3E%3Crect x='10' y='2' width='1' height='6'/%3E%3Crect x='0' y='8' width='11' height='1'/%3E%3Crect x='4' y='3' width='3' height='1'/%3E%3Crect x='3' y='4' width='1' height='2'/%3E%3Crect x='7' y='4' width='1' height='2'/%3E%3Crect x='4' y='6' width='3' height='1'/%3E%3Crect x='8' y='2' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;image-rendering:pixelated}
+.gal-go{width:100%;height:100%;align-content:center;text-decoration:none;opacity:1}.gal-go::after{content:none!important;display:none!important}.gal-go:hover{background:#ffedd5}
+.gal-p:has(.gal-none){background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:20px 20px}
+.gal-nm{margin:12px 2px 2px;font-size:18px;line-height:1.35;font-family:"Jua","Gowun Dodum",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.gal-nm a{color:var(--ink);text-decoration:none}.gal-nm a:hover{color:#c2410c}
+.gal-d{margin:0 2px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between}.gal-cr{font-size:12px}
+.gal-y{margin-bottom:10px}.gal-y button{border-radius:10px}
+@media (max-width:560px){.gal-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.gal-t{font-size:12.5px;padding:4px 10px 3px 8px}.gal-nm{font-size:16px}.gal-f button{font-size:13px;padding:6px 11px}}
+@media (max-width:560px){.row{grid-template-columns:66px minmax(0,1fr);gap:4px 10px}.row .d{white-space:nowrap;font-size:14px;letter-spacing:-.02em}.badge{grid-column:2/3;justify-self:start;margin-top:4px}.wears{grid-column:1/-1}}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="timeline">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html" aria-current="page">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="TIMELINE">코스 <span>타임라인</span></h1>
+<p class="sub">입은 캐릭터를 처음 입은 날 순서로 모았어요. 2025년 전 기록은 사진 링크X. <b>행사별</b>을 누르면 코스를 입고 다녀온 행사를 날짜순으로 볼 수 있어요. 이름을 누르면 그날의 X 글로 가요. 두 번 이상 입은 캐릭터는 <b style="color:var(--rose)">중복 ×횟수</b>를 누르면 입은 날짜가 모두 나와요. 이름 옆 버튼은 캐릭터 소개 페이지로 가요. <b>사진으로 보기</b>는 2025~2026년 코스를 사진 카드로 모아 보여 줘요.</p>
+<div class="stats">
+<div><b id="sN"></b><span>캐릭터</span></div>
+<div class="r"><b id="sD"></b><span>두 번 이상 입은 캐릭터</span></div>
+<div><b id="sW"></b><span>작품</span></div>
+<div><b id="sE"></b><span>행사</span></div>
+</div>
+<div class="ctrl" role="group" aria-label="보기">
+<button type="button" data-f="all" aria-pressed="true">전체</button>
+<button type="button" data-f="dup" aria-pressed="false">중복만</button>
+<button type="button" data-f="ev" aria-pressed="false">행사별</button>
+<button type="button" data-f="gal" aria-pressed="false">사진으로 보기</button>
+</div>
+<div class="ctrl" role="group" aria-label="연도로 이동" id="yrs" style="margin-top:0"></div>
+<form class="find" role="search"><label for="q">캐릭터 찾기</label><input id="q" type="search" placeholder="캐릭터 이름을 입력해 보세요" autocomplete="off"><output id="qn" for="q" aria-live="polite"></output></form>
+</header>
+<main id="tl"></main>
+<footer class="foot">
+<p>팬이 만든 비공식 기록 · <span data-base></span></p>
+<p>행사별 보기는 위 기록 가운데 행사 이름이 있는 착용만 모았습니다. 같은 행사를 며칠 이어서 갔으면 한 번으로 셌고, 광고 촬영은 넣지 않았습니다.</p>
+<p>날짜는 행사에서 입은 건 입은 날(며칠째인지 모르면 행사 첫날), 아니면 처음 올린 사진 글 날짜입니다. 중복 횟수는 날짜로 확인된 착용만 셌고, 며칠짜리 행사는 1번으로 셌습니다.</p>
+</footer>
+</div>
+<script src="assets/cos.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/links.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/gallery.js"></script>
+<script>
+document.querySelector("form.find").addEventListener("submit",e=>e.preventDefault());
+const works=new Set(T.map(r=>r[2]).filter(Boolean));
+const dups=T.filter(r=>r[5].length);
+const E=eventList();sE.textContent=E.length;
+sN.textContent=T.length; sD.textContent=dups.length; sW.textContent=works.size;
+document.querySelectorAll(".ctrl button[data-f]").forEach(b=>{const n={all:T.length,dup:dups.length,ev:E.length,gal:GAL.length}[b.dataset.f];if(n!=null)b.insertAdjacentHTML("beforeend",`<small class="cnt">${n}</small>`)});
+const years=[...new Set(T.map(r=>r[0].slice(0,4)))];
+yrs.innerHTML=years.map(y=>`<a class="pen" style="text-decoration:none" href="#y${y}">${y}</a>`).join("");
+let filt="all";
+const LBL={official:"공식 소개",wiki:"나무위키",work:"작품 소개"};
+const range=e=>drange(e.d,e.d2);
+function renderEv(){
+  const ey=[...new Set(E.map(e=>e.d.slice(0,4)))];
+  tl.innerHTML=ey.map(y=>{
+    const ys=E.filter(e=>e.d.startsWith(y));
+    return `<section class="ev" id="y${y}"><h2 class="year-h">${y}<small>${ys.length}회</small></h2><ul class="list">`+ys.map(e=>{
+      const seen=new Set();const cs=e.cs.filter(c=>!seen.has(c.c)&&seen.add(c.c));
+      return `<li><span class="d">${isUnk(e.d,cs.map(c=>c.c))?unkD:range(e)}</span><span class="t">${esc(e.e)}</span><span></span><span class="m">${cs.length?evLinks(cs):"코스 없이 다녀옴"}</span></li>`;
+    }).join("")+`</ul></section>`;
+  }).join("");
+}
+const norm=t=>String(t).toLowerCase().replace(/[\s·・.\-_()（）]/g,"");
+let qv="";
+const gst={work:"all",year:"all"};
+function render(){
+  yrs.style.display=filt==="gal"?"none":""; /* 사진으로 보기에선 연도 이동 버튼을 숨겨요 */
+  if(filt==="gal"){const n=renderGallery(tl,qv,norm,esc,X,gst);qn.textContent=qv?`${n}벌 찾았어요`:"";return;}
+  if(filt==="ev"&&!qv){qn.textContent="";return renderEv();}
+  const base=filt==="dup"?dups:T;
+  const rows=qv?base.filter(r=>norm(r[1]).includes(qv)):base;
+  qn.textContent=qv?`${rows.length}명 찾았어요`:"";
+  if(qv&&!rows.length){tl.innerHTML=`<p class="none">"${esc(q.value.trim())}" 이름으로 입은 캐릭터가 없어요.</p>`;return;}
+  tl.innerHTML=years.map(y=>{
+    const ys=rows.filter(r=>r[0].startsWith(y));
+    if(!ys.length)return "";
+    return `<section class="year" id="y${y}"><h2 class="year-h">${y}<small>${ys.length}명</small></h2><ol class="tl">`+ys.map(r=>{
+      const n=wears(r), k=T.indexOf(r);
+      const meta=[r[2]?`<i>${esc(r[2])}</i>`:"",r[3]?esc(r[3]):""].filter(Boolean).join(" · ");
+      const badge=n>1?`<button type="button" class="badge" aria-expanded="false" aria-controls="w${k}">중복 ×${n}</button>`:"<span></span>";
+      const list=n>1?`<div class="wears" id="w${k}" hidden>`+[[r[0],r[3]||"처음",r[4]],...r[5]].map(w=>`<div><span>${ymd(w[0])}</span><span>${w[2]?`<a href="${X(w[2])}" target="_blank" rel="noopener">${esc(w[1]||"사진")}</a>`:esc(w[1]||"—")}</span></div>`).join("")+`</div>`:"";
+      const lk=typeof L==="object"?L[r[1]+"|"+r[2]]:null;
+      const intro=lk?`<a class="intro" href="${esc(lk[0])}" target="_blank" rel="noopener" aria-label="${esc(r[1])} ${LBL[lk[1]]} 열기">${LBL[lk[1]]}</a>`:"";
+      return `<li class="it${n>1?" dup":""}"><div class="row"><span class="d">${isUnk(r[0],[r[1]])?unkD:ymd(r[0])+chkM(r[0],r[1])}</span><span class="nm">${pid(r)?`<a class="c" href="${X(pid(r))}" target="_blank" rel="noopener">${esc(r[1])}<i class="ext ar" aria-hidden="true"></i></a>${altPh(r)}`:`<span class="c">${esc(r[1])}</span>`}${intro}</span>${badge}${meta?`<span class="m">${meta}</span>`:""}${list}</div></li>`;
+    }).join("")+`</ol></section>`;
+  }).join("");
+}
+render();
+document.querySelector(".ctrl").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  setView(b.dataset.f);
+});
+function setView(f){
+  filt=f;
+  document.querySelectorAll(".ctrl button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));
+  render();
+  try{if(f==="ev")history.replaceState(null,"","#events");else if(f==="gal")history.replaceState(null,"","#gallery");else if(location.hash==="#events"||location.hash==="#gallery")history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+}
+if(location.hash==="#events")setView("ev");
+if(location.hash==="#gallery")setView("gal");
+q.addEventListener("input",()=>{qv=norm(q.value.trim());if(qv&&filt==="ev")setView("all");else render();});
+tl.addEventListener("click",e=>{
+  const g=e.target.closest(".gal-f button");if(g){if(g.dataset.y){gst.year=g.dataset.y;gst.work="all";}else gst.work=g.dataset.w;render();return;}
+  const b=e.target.closest(".badge");if(!b)return;
+  const w=document.getElementById(b.getAttribute("aria-controls"));
+  const open=b.getAttribute("aria-expanded")==="true";
+  b.setAttribute("aria-expanded",!open);w.hidden=open;
+});
+</script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk=' 'sha256-3xUDMVWp9kyVMMkPDTOebThuumWrX+61fVu8QcYiz6c='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>일정 캘린더 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.cal-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 14px}
+.cal-top h2{font-size:clamp(30px,5vw,46px);margin:0 auto 0 0;font-variant-numeric:tabular-nums}
+.cal-top button,.cal-top select{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.cal-top select{appearance:none;background:var(--bg2)}
+.cal-top button:hover{border-color:var(--rose2)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.grid .wd{padding:6px 8px;font-size:13px;color:var(--mute);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.grid .wd.sun{color:var(--rose2)}
+.day{min-height:96px;padding:6px 7px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;line-height:1.3;cursor:pointer;background:none;color:inherit;font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:3px}
+.day.out{background:rgba(255,255,255,.015);cursor:default}
+.day .n{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.day.today .n{color:var(--bg);background:var(--rose);border-radius:999px;padding:0 7px;align-self:flex-start}
+.day.sel{outline:2px solid var(--rose2);outline-offset:-2px}
+.tag{display:block;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tag.ev{background:var(--rose);color:var(--bg);font-weight:600}
+.tag.ph{border:1px solid var(--line);color:var(--ink)}
+.tag.up{border:1px dashed var(--rose2);color:var(--rose2)}
+.tag.mr{border:1px solid #9333ea;color:#7e22ce;background:#faf5ff}
+.tag.gd{border:1px solid #d97706;color:#b45309;background:#fffbeb;white-space:normal;text-overflow:clip;word-break:keep-all;cursor:pointer}
+@media (hover:hover) and (min-width:641px){.tag.gd:hover{text-decoration:underline;background:#fef3c7}}
+.detail a.buy{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:999px;background:#d97706;color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+.detail a.buy:hover{background:#b45309}
+.tag.more{color:var(--mute);padding:0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.legend .tag{display:inline-block;margin-right:6px}
+.detail{margin-top:22px;background:var(--bg2);padding:18px 20px}
+.detail h3{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:18px;margin:0 0 10px}
+.detail ul{list-style:none;margin:0;padding:0}
+.detail li{padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.detail li:first-child{border-top:0}
+.detail .k{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-right:8px}
+.detail .k.ev{background:var(--rose);color:var(--bg)}.detail .k.ph{border:1px solid var(--line)}.detail .k.up{border:1px dashed var(--rose2);color:var(--rose2)}.detail .k.mr{border:1px solid #9333ea;color:#7e22ce;background:#faf5ff}.detail .k.gd{border:1px solid #d97706;color:#b45309;background:#fffbeb}
+.detail .m{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.detail a{color:var(--rose2)}
+.detail .none{color:var(--mute);margin:0}
+.up-list{list-style:none;margin:0;padding:0}
+.up-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.up-list .d{color:var(--rose2);font-weight:700;font-variant-numeric:tabular-nums}
+.up-list .t{font-weight:700;font-size:18px}
+.up-list .st{font-size:13px;color:var(--mute);margin-left:8px;font-weight:400}
+.up-list .m{grid-column:2/3;color:var(--mute);font-size:14px}
+.up-list .m a{color:var(--rose2)}
+@media (max-width:640px){.day{min-height:58px;padding:4px}.tag{font-size:0;height:6px;padding:0;margin-top:1px}.tag.more{display:none}.grid .wd{padding:4px;text-align:center}.up-list li{grid-template-columns:1fr}.up-list .m{grid-column:1}}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="calendar">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html" aria-current="page">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="CALENDAR">일정 <span>캘린더</span></h1>
+<p class="sub">입은 코스와 다녀온 행사를 달력으로 모았어요. 날짜를 누르면 그날 입은 캐릭터와 X 글이 나와요. 앞으로의 일정은 공지로 확인된 것만 <b style="color:var(--rose2)">예정</b>으로 넣었어요.</p>
+</header>
+
+<section class="blk" aria-labelledby="h-up" style="padding-top:0">
+<h2 id="h-up" class="ttl" data-en="Upcoming">다가오는 일정</h2>
+<p class="note">입을 코스가 공지되지 않은 건 본인이 고민 중이라고 쓴 것만 '후보'로 적었어요.</p>
+<ul class="up-list" id="upList"></ul>
+</section>
+
+<section class="blk" aria-label="달력">
+<div class="cal-top">
+<h2 id="mTitle"></h2>
+<button type="button" id="prev" aria-label="이전 달">←</button>
+<select id="mSel" aria-label="달 고르기"></select>
+<button type="button" id="next" aria-label="다음 달">→</button>
+</div>
+<div class="legend"><span><span class="tag ev">행사</span>코스 입고 간 행사</span><span><span class="tag ph">사진 글</span>행사 없이 올린 코스 사진</span><span><span class="tag up">예정</span>다가오는 일정</span><span><span class="tag mr">메로 출근</span>메로하우스(콘카페) 출근, 행사 수에는 안 셈</span><span><span class="tag gd">굿즈</span>굿즈 판매, 행사 수에는 안 셈</span></div>
+<div class="grid" id="grid"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<footer class="foot">
+<p>팬이 만든 비공식 기록 · <span data-base></span></p>
+<p>지난 날짜는 코스 타임라인 기록입니다. 행사 없이 올린 사진 글은 그 글을 올린 날에 넣었습니다. 여러 날 열린 행사는 공식 기간 전체에 표시하고, 입은 날은 날짜를 누르면 나옵니다.</p>
+</footer>
+</div>
+<script src="assets/cos.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/up.js"></script>
+<script>
+{
+// 다가오는 일정(UP)은 assets/up.js에 있어요. 홈 위쪽 '다음 일정'도 같은 목록을 써요.
+const isEv=e=>e&&!/광고/.test(e)&&EV_WORD.test(e);
+const evName=e=>e.replace(/\s*\((?:[^)]*ver|수영복|에반게리온 콜라보)\)$/,"");
+const D={}; // 날짜 → [{k,ev,c,id,note}]
+const put=(d,o)=>(D[d]=D[d]||[]).push(o);
+const UNKL=T.filter(r=>UNK.has(r[0]+"|"+r[1])); // 날짜 미상은 달력 칸에 안 넣고 그 달 목록 아래에만 보여 줌
+T.forEach(r=>{
+  const first=[r[0],r[3],r[4]];
+  [first,...r[5]].forEach((w,i)=>{
+    if(i===0&&UNK.has(r[0]+"|"+r[1]))return;
+    const e=w[1]||"";
+    if(isEv(e)) put(w[0],{k:"ev",ev:evName(e),c:r[1],w:r[2],id:w[2],d:w[0]});
+    else put(w[0],{k:"ph",ev:"",c:r[1],w:r[2],id:w[2],note:i===0?(e||""):(e||"다시 입음")});
+  });
+});
+EXTRA_EV.forEach(([d,e])=>put(d,{k:"ev",ev:e,c:"",id:""}));
+// 여러 날 행사: 기간 전체에 표시. 같은 의상으로 나온 날은 첫날 코스를 그대로, 나머지 날은 "행사 기간"으로만.
+{const nx=d=>{const t=new Date(d+"T00:00");t.setDate(t.getDate()+1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+EV_SPAN.forEach(([ev,s,e,we])=>{
+  let base=null;for(let d=s;d<=e;d=nx(d)){const f=(D[d]||[]).filter(o=>o.k==="ev"&&o.ev===ev);if(f.length){base=f;break}}
+  for(let d=s;d<=e;d=nx(d)){
+    if((D[d]||[]).some(o=>o.k==="ev"&&o.ev===ev))continue;
+    if(we&&d<=we&&base)base.forEach(o=>put(d,Object.assign({},o,{same:1})));
+    else put(d,{k:"ev",ev,c:"",id:"",span:1});
+  }
+});}
+// 메로하우스(홍대 콘카페) 출근: 행사 수에는 넣지 않고 달력에만 보여 줌. 본인 인스타 @mero._.miumyu·부계 X로 확인한 날만.
+const IG="https://www.instagram.com/mero._.miumyu/p/";
+const MERO=[
+ ["2026-02-13","가오픈 첫날",IG+"DUvQb2QEl_W/"],["2026-02-14","가오픈 둘째 날",IG+"DUvQb2QEl_W/"],
+ ["2026-03-28","",IG+"DWbsntpD-Bo/"],["2026-05-16","",IG+"DYZz3G1Bdz0/"],
+ ["2026-08-15","서울코믹월드 들른 뒤 5시부터",IG+"DbulIfQxxDV/"],["2026-08-16","",IG+"DbulIfQxxDV/"],
+ ["2026-09-24","",IG+"DdToNcPsB2F/"],["2026-10-17","엘리시아","https://x.com/miumyu_3rd/status/2110556094498250812"],
+ ["2026-10-30","산드로네",IG+"DfFGmhwBILo/"]];
+MERO.forEach(([d,n,u])=>put(d,{k:"mr",ev:"메로하우스",note:n,url:u}));
+// 굿즈 판매: 행사 수에는 넣지 않고 달력에만 보여 줌. 시작하는 날에만 표시.
+const GOODS=[["2026-12-26","12:00","연말 굿즈 선주문 시작","2027년 1월 8일 12:00까지 선주문 · 1월 말부터 차례로 발송","https://x.com/miumyu_cosplay/status/2136359286725029929","https://witchform.com/deposit_form.php?idx=1112046"]];
+GOODS.forEach(([d,t,n,m,u,b])=>put(d,{k:"gd",ev:n,t,note:m,url:u,buy:b}));
+const ymdS=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+UP.forEach(u=>{for(let t=new Date(u[0]+"T00:00");ymdS(t)<=u[1];t.setDate(t.getDate()+1))put(ymdS(t),{k:"up",ev:u[2],st:u[3]});});
+const now=new Date(), today=ymdS(now);
+// 다가오는 일정 목록 (끝난 건 뺌)
+const rng=u=>drange(u[0],u[1]);
+upList.innerHTML=UP.filter(u=>u[1]>=today).map(u=>`<li><span class="d">${rng(u)}</span><span class="t">${esc(u[2])}<span class="st">${esc(u[3])}</span></span><span class="m">${esc(u[4])}${u[5].map(c=>`<br><a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`).join("")}</span></li>`).join("")||`<li><span class="m">공지된 다가오는 일정이 없어요.</span></li>`;
+// 달 목록: 첫 기록 달 ~ 마지막 예정 달
+const first=T.map(r=>r[0]).sort()[0], last=[...UP.map(u=>u[1]),today].sort().pop();
+const months=[];for(let y=+first.slice(0,4),m=+first.slice(5,7);y*12+m<=+last.slice(0,4)*12+ +last.slice(5,7);m++){if(m>12){m=1;y++}months.push(y+"-"+String(m).padStart(2,"0"))}
+mSel.innerHTML=months.map(m=>`<option value="${m}">${m.slice(0,4)}년 ${+m.slice(5)}월</option>`).join("");
+let cur=months.includes(today.slice(0,7))?today.slice(0,7):months[months.length-1], sel=null;
+const label=o=>o.k==="ev"?o.ev:o.k==="up"?o.ev+" (예정)":o.k==="mr"?"메로 출근":o.k==="gd"?o.t+" 굿즈 판매 시작":o.c;
+function draw(){
+  const y=+cur.slice(0,4),m=+cur.slice(5,7);
+  mTitle.textContent=`${y}년 ${m}월`; mSel.value=cur;
+  prev.disabled=cur===months[0]; next.disabled=cur===months[months.length-1];
+  const start=new Date(y,m-1,1), off=start.getDay(), days=new Date(y,m,0).getDate();
+  let h=["일","월","화","수","목","금","토"].map((w,i)=>`<div class="wd${i?"":" sun"}">${w}</div>`).join("");
+  for(let i=0;i<off;i++)h+=`<div class="day out"></div>`;
+  for(let d=1;d<=days;d++){
+    const k=cur+"-"+String(d).padStart(2,"0"), L=D[k]||[];
+    const evs=[...new Set(L.filter(o=>o.k!=="ph").map(o=>o.k+"|"+label(o)))].map(s=>s.split("|"));
+    const ph=L.filter(o=>o.k==="ph");
+    const buyOf=t=>(L.find(o=>o.k==="gd"&&label(o)===t)||{}).buy;
+    const tags=[...evs.map(([kk,t])=>kk==="gd"&&buyOf(t)?`<span class="tag gd" data-buy="${esc(buyOf(t))}" title="윗치폼 구매 페이지 열기">${esc(t)}</span>`:`<span class="tag ${kk}">${esc(t)}</span>`),...ph.map(o=>`<span class="tag ph">${esc(o.c)}</span>`)];
+    const show=tags.slice(0,3).join("")+(tags.length>3?`<span class="tag more">+${tags.length-3}</span>`:"");
+    h+=`<button type="button" class="day${k===today?" today":""}${k===sel?" sel":""}" data-d="${k}" aria-label="${m}월 ${d}일${L.length?", 기록 "+L.length+"개":""}"><span class="n">${d}</span>${show}</button>`;
+  }
+  const rest=(7-(off+days)%7)%7;for(let i=0;i<rest;i++)h+=`<div class="day out"></div>`;
+  grid.innerHTML=h;
+  showDetail();
+}
+function showDetail(){
+  const inMonth=Object.keys(D).filter(k=>k.startsWith(cur)).sort();
+  const keys=sel&&sel.startsWith(cur)?[sel]:inMonth;
+  const head=sel&&sel.startsWith(cur)?ymd(sel):`${+cur.slice(5)}월 기록 ${inMonth.length}일`;
+  if(!keys.length||!D[keys[0]]){detail.innerHTML=`<h3>${head}</h3><p class="none">이 날짜에는 기록이 없어요.</p>`;return;}
+  detail.innerHTML=`<h3>${head}</h3><ul>`+keys.map(k=>{
+    const L=D[k]||[], g={};
+    L.forEach(o=>{const key=o.k==="ph"?"ph|"+o.c:o.k+"|"+o.ev;(g[key]=g[key]||{o,cs:[]}).cs.push(o)});
+    return Object.values(g).map(({o,cs})=>{
+      const kk={ev:"행사",ph:"사진 글",up:"예정"}[o.k];
+      if(o.k==="up")return `<li><span class="k up">${esc(o.st)}</span>${ymd(k)} <b>${esc(o.ev)}</b></li>`;
+      if(o.k==="mr")return `<li><span class="k mr">메로 출근</span>${ymd(k)} <b>메로하우스</b><span class="m">${o.note?esc(o.note)+" · ":""}<a href="${esc(o.url)}" target="_blank" rel="noopener">${o.url.includes("instagram")?"인스타 글":"X 글"}</a></span></li>`;
+      if(o.k==="gd")return `<li><span class="k gd">굿즈</span>${ymd(k)} <b>${esc(o.t)} ${esc(o.ev)}</b><span class="m">${esc(o.note)} · <a href="${esc(o.url)}" target="_blank" rel="noopener">공지 글</a></span>${o.buy?`<a class="buy" href="${esc(o.buy)}" target="_blank" rel="noopener">윗치폼에서 구매하기</a>`:""}</li>`;
+      if(o.k==="ph")return `<li><span class="k ph">${kk}</span>${ymd(k)} ${o.id?`<a href="${X(o.id)}" target="_blank" rel="noopener">${esc(o.c)}</a>`:esc(o.c)}<span class="m">${esc(o.w||"")}${o.note?" · "+esc(o.note):""}</span></li>`;
+      const seen=new Set(), cc=cs.filter(c=>c.c&&!seen.has(c.c)&&seen.add(c.c));
+      return `<li><span class="k ev">${kk}</span>${ymd(k)} <b>${esc(o.ev)}</b><span class="m">${cc.length?evLinks(cc)+(cs.some(c=>c.same)?" · 같은 의상으로 계속 출연":""):o.span?"행사 기간 · 이날 참가는 확인 안 됨":"코스 없이 다녀옴"}</span></li>`;
+    }).join("");
+  }).join("")+(sel&&sel.startsWith(cur)?"":unkLi())+`</ul>`;
+}
+// 그 달 목록 맨 아래: 날짜 미상 착용 (행사별로 묶음)
+function unkLi(){
+  const g={};UNKL.filter(r=>r[0].startsWith(cur)).forEach(r=>(g[r[3]]=g[r[3]]||[]).push({c:r[1],id:r[4]}));
+  return Object.entries(g).map(([ev,cs])=>`<li><span class="k ev">행사</span>${unkD} <b>${esc(ev)}</b><span class="m">${evLinks(cs)}</span></li>`).join("");
+}
+const go=d=>{const i=months.indexOf(cur)+d;if(i>=0&&i<months.length){cur=months[i];sel=null;draw();}};
+prev.addEventListener("click",()=>go(-1));
+next.addEventListener("click",()=>go(1));
+mSel.addEventListener("change",()=>{cur=mSel.value;sel=null;draw();});
+grid.addEventListener("click",e=>{const gb=e.target.closest(".tag.gd[data-buy]");if(gb&&matchMedia("(min-width:641px)").matches){window.open(gb.dataset.buy,"_blank","noopener");return;}const b=e.target.closest(".day[data-d]");if(!b)return;sel=sel===b.dataset.d?null:b.dataset.d;draw();});
+draw();
+}
+</script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

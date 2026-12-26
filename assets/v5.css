@@ -1,0 +1,211 @@
+/* 미우뮤 로그 v5 — 2026-12-18
+   큰 회사 홈페이지(stellive.me 등)의 구성 방식만 참고했어요: 흰 상단 메뉴와 밑줄 표시,
+   영문 큰 제목 + 한글 작은 제목, 날짜 탭이 붙은 카드, 알약 버튼, 스크롤하면 떠오르는 효과,
+   맨 아래 색 띠로 된 SNS 구역. 로고·그림·문구는 쓰지 않았어요.
+   영문 제목 글꼴: Montserrat ExtraBold (SIL OFL, fonts/Montserrat-OFL.txt) */
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+
+/* ── 상단 메뉴: 흰 바탕, 그림자, 밑줄로 현재 위치 표시 ── */
+nav.top,body[data-look=home]>nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 2px 20px rgba(124,46,0,.08)}
+nav.top .wrap,body[data-look=home]>nav .wrap{min-height:70px;padding-block:8px}
+nav.top .logo,body[data-look=home]>nav .logo{font-size:26px!important}
+nav.top .links,body[data-look=home]>nav .links{gap:2px!important}
+nav.top .links a,body[data-look=home]>nav .links a{position:relative;background:none!important;box-shadow:none!important;border-radius:0!important;color:#4f4034!important;padding:6px 12px!important;font-size:16px!important}
+nav.top .links a::after,body[data-look=home]>nav .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--g-main);transform:scaleX(0);transform-origin:left center}
+nav.top .links a:hover,nav.top .links a:focus-visible,nav.top .links a[aria-current=page],body[data-look=home]>nav .links a[aria-current=page],body[data-look=home]>nav .links a:hover,body[data-look=home]>nav .links a:focus-visible{color:var(--rose)!important}
+nav.top .links a:hover::after,nav.top .links a:focus-visible::after,nav.top .links a[aria-current=page]::after,body[data-look=home]>nav .links a[aria-current=page]::after,body[data-look=home]>nav .links a:hover::after,body[data-look=home]>nav .links a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){nav.top .links a::after,body[data-look=home]>nav .links a::after{transition:transform .22s ease}}
+/* 하위 페이지: 메뉴 아래 얇은 색 띠 */
+nav.top::after{content:"";display:block;height:6px;background:var(--g-main)}
+
+/* ── 제목: 반짝이 + 영문 큰 제목 + 한글 작은 제목 ── */
+h2.ttl{position:relative;text-align:center;margin:0 auto 14px!important;padding-top:46px;font-size:clamp(20px,2.3vw,26px)!important;line-height:1.35!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor;letter-spacing:0!important}
+h2.ttl::before{content:attr(data-en);display:block;margin:0 auto 6px;padding-block:.1em;font-family:"Montserrat","Jua",sans-serif;font-weight:800;font-size:clamp(38px,6vw,74px);line-height:1.05;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h2.ttl::after{content:"";position:absolute;top:0;left:50%;width:34px;height:34px;margin-left:-17px;background:var(--g-main);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18C11.4 18.4 18.4 11.4 20 2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18C11.4 18.4 18.4 11.4 20 2z'/%3E%3C/svg%3E") center/contain no-repeat}
+h2.ttl+.lead,h2.ttl+p.lead,h2.ttl+.note,h2.ttl+p.note{text-align:center;margin-inline:auto!important;max-width:40em}
+/* 왼쪽 정렬 제목(소개 구역처럼 옆에 다른 칸이 있는 곳) */
+h2.ttl.left{text-align:left;margin-left:0!important}
+h2.ttl.left::before{margin-left:0;white-space:normal}
+h2.ttl.left::after{left:0;margin-left:0}
+@media(max-width:560px){h2.ttl::before{white-space:normal}}
+
+/* 하위 페이지 머리: 가운데 정렬, 영문 작은 글씨 위에 */
+header.page{text-align:center}
+header.page h1[data-en]::before{content:attr(data-en);display:block;margin-bottom:10px;font-family:"Montserrat","Jua",sans-serif;font-weight:800;font-size:14px;letter-spacing:.42em;text-indent:.42em;color:var(--mute);-webkit-text-fill-color:var(--mute)}
+header.page .sub{margin-inline:auto!important}
+header.page .stats{justify-content:center;margin-inline:auto}
+
+/* ── 버튼: 그라데이션 알약 + 안쪽 흰 줄 ── */
+body .btn{display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:999px!important;background:var(--g-main)!important;color:#fff!important;-webkit-text-fill-color:#fff;padding:15px 36px!important;outline:1.5px solid rgba(255,255,255,.75);outline-offset:-6px;box-shadow:0 10px 24px rgba(170,64,0,.22)!important}
+body .btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){body .btn{transition:transform .2s ease,box-shadow .2s ease}body .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(170,64,0,.28)!important}}
+
+/* ── 공식 무대: 날짜 탭이 붙은 카드 3열 ── */
+body[data-look=home] #official .stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:52px 28px;margin-top:44px;border-top:0!important}
+body[data-look=home] #official .st{position:relative;display:flex!important;flex-direction:column;gap:8px;padding:24px 24px 20px!important;background:#fff;border:1px solid var(--edge)!important;border-radius:0 16px 16px 16px;box-shadow:0 12px 30px rgba(169,65,0,.07);transform:none}
+body[data-look=home] #official .st .when{position:absolute;left:-1px;top:-30px;height:30px;display:flex;align-items:center;padding:0 20px 0 12px;border-radius:12px 18px 0 0;background:var(--g-main);color:#fff!important;font-family:"Jua",sans-serif!important;font-size:15px!important;white-space:nowrap}
+body[data-look=home] #official .st .when::before{content:"✦";margin-right:6px;font-size:12px}
+body[data-look=home] #official .st h3{font-size:clamp(20px,1.9vw,24px)!important;line-height:1.3}
+body[data-look=home] #official .st.gold h3::after{vertical-align:.25em}
+body[data-look=home] #official .st p{margin:0!important}
+body[data-look=home] #official .st .go{margin-top:auto;padding-top:8px;text-align:start!important}
+@media(prefers-reduced-motion:no-preference){body[data-look=home] #official a.st{transition:transform .2s ease,box-shadow .2s ease}body[data-look=home] #official a.st:hover,body[data-look=home] #official a.st:focus-visible{transform:translateY(-6px)!important;box-shadow:0 18px 36px rgba(169,65,0,.13)}}
+
+/* ── 기록 바로가기: 카드처럼 ── */
+#log .lgo a{border-radius:16px}
+
+/* ── SNS: 맨 아래 색 띠 ── */
+body[data-look=home] #sns{position:relative;overflow:hidden;background:var(--g-main)!important;text-align:center}
+body[data-look=home] #sns::before,body[data-look=home] #sns::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+body[data-look=home] #sns::before{width:520px;height:520px;left:-160px;top:-220px}
+body[data-look=home] #sns::after{width:420px;height:420px;right:-140px;bottom:-200px}
+body[data-look=home] #sns .wrap{position:relative}
+body[data-look=home] #sns h2.ttl{color:#fff!important;-webkit-text-fill-color:#fff}
+body[data-look=home] #sns h2.ttl::before{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 22px rgba(255,255,255,.35)}
+body[data-look=home] #sns h2.ttl::after{background:#fff}
+body[data-look=home] #sns .lead{color:#fff!important}
+body[data-look=home] #sns .sns{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:980px;margin:34px auto 0;padding-top:38px;border-top:1px solid rgba(255,255,255,.5)}
+body[data-look=home] #sns .sns a{flex:1 1 260px;max-width:300px;padding:24px 22px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:22px;background:rgba(255,255,255,.06);color:#fff}
+body[data-look=home] #sns .sns b{font-size:clamp(24px,2.6vw,30px)!important;color:#fff!important;-webkit-text-fill-color:#fff;white-space:normal!important;transform:none!important}
+body[data-look=home] #sns .sns .arr{color:#fff!important}
+body[data-look=home] #sns .sns span{display:block;margin-top:6px;color:#fff!important;font-size:15px!important}
+@media(prefers-reduced-motion:no-preference){body[data-look=home] #sns .sns a{transition:transform .2s ease,background .2s ease}body[data-look=home] #sns .sns a:hover,body[data-look=home] #sns .sns a:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.1)}}
+body[data-look=home] #sns a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ── 첫 화면: 은은한 원과 반짝이 ── */
+body[data-look=home] header#top{position:relative;overflow:hidden}
+body[data-look=home] header#top>.wrap{position:relative;z-index:1}
+body[data-look=home] header#top::before{content:"";position:absolute;width:min(70vw,760px);aspect-ratio:1;right:-12vw;top:-18vw;border-radius:50%;background:radial-gradient(closest-side,var(--pale),transparent);opacity:.8;pointer-events:none}
+
+/* ── 스크롤하면 아래에서 떠오르기 ── */
+@media(prefers-reduced-motion:no-preference){
+ html.rv .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+ html.rv .rv.in{opacity:1;transform:none}
+}
+
+/* ===== v5.1 꾸밈 (2026-12-18): 지금 색끼리 이어지는 그라데이션과 은은한 장식 ===== */
+/* 반짝이 세 개 묶음 (장식용) */
+:root{--spark3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M70 6c2 13 11 22 24 24-13 2-22 11-24 24-2-13-11-22-24-24 13-2 22-11 24-24z'/%3E%3Cpath d='M28 50c1.3 8.4 7.1 14.2 15.5 15.5C35.1 66.8 29.3 72.6 28 81c-1.3-8.4-7.1-14.2-15.5-15.5C20.9 64.2 26.7 58.4 28 50z'/%3E%3Cpath d='M92 76c1 6.3 5.2 10.5 11.5 11.5C97.2 88.5 93 92.7 92 99c-1-6.3-5.2-10.5-11.5-11.5C86.8 86.5 91 82.3 92 76z'/%3E%3C/svg%3E")}
+
+/* 페이지 바탕: 모서리에서 번지는 하늘색·민트 */
+body{background:radial-gradient(1000px 680px at -8% -4%,color-mix(in srgb,var(--acc1) 14%,transparent),transparent 70%),radial-gradient(900px 760px at 108% 34%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 70%),radial-gradient(1000px 700px at 26% 108%,color-mix(in srgb,var(--pale) 45%,transparent),transparent 70%),var(--g-page) no-repeat,var(--bg);background-attachment:fixed,fixed,fixed,scroll,scroll}
+
+/* 메뉴 아래 색 띠: 두 색이 이어지게 */
+nav.top::after,body[data-look=home]>nav::after{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--acc1),var(--acc2) 50%,var(--acc1))}
+
+/* 홈 구역마다: 모서리 색 번짐 + 위쪽 그라데이션 선 + 반짝이 */
+body[data-look=home] #about,body[data-look=home] #cos,body[data-look=home] #log,body[data-look=home] #official{position:relative;isolation:isolate}
+body[data-look=home] #about::before,body[data-look=home] #cos::before,body[data-look=home] #log::before,body[data-look=home] #official::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,var(--edge) 30%,var(--acc2) 70%,transparent) top/100% 2px no-repeat,radial-gradient(620px 440px at 0% 0%,color-mix(in srgb,var(--acc1) 14%,transparent),transparent 70%),radial-gradient(560px 480px at 100% 100%,color-mix(in srgb,var(--acc2) 12%,transparent),transparent 70%)}
+body[data-look=home] #about::after,body[data-look=home] #cos::after,body[data-look=home] #log::after,body[data-look=home] #official::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(70px,9vw,120px);aspect-ratio:1;top:clamp(20px,4vw,48px);right:max(4vw,14px);background:var(--g-soft);opacity:.7;-webkit-mask:var(--spark3) center/contain no-repeat;mask:var(--spark3) center/contain no-repeat}
+body[data-look=home] #cos::after,body[data-look=home] #official::after{right:auto;left:max(4vw,14px)}
+
+/* 첫 화면: 두 번째 색 번짐과 반짝이 */
+body[data-look=home] header#top::after{content:"";position:absolute;width:min(60vw,620px);aspect-ratio:1;left:-14vw;bottom:-22vw;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 30%,transparent),transparent);pointer-events:none}
+body[data-look=home] header#top>.wrap::before{content:"";position:absolute;width:clamp(60px,8vw,110px);aspect-ratio:1;left:44%;top:clamp(6px,2vw,24px);background:var(--g-soft);opacity:.75;-webkit-mask:var(--spark3) center/contain no-repeat;mask:var(--spark3) center/contain no-repeat;pointer-events:none}
+
+/* 이름 띠: 끝이 흐려지는 그라데이션 */
+body[data-look=home] .marq{background:linear-gradient(90deg,color-mix(in srgb,var(--acc1) 22%,#fff),#fff 50%,color-mix(in srgb,var(--acc2) 22%,#fff))!important;border-image:linear-gradient(90deg,var(--acc1),var(--acc2)) 1}
+
+/* 제목: 영문에 흰 테두리 그림자, 한글 아래에 짧은 그라데이션 줄 */
+h2.ttl::before{filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 10px 18px color-mix(in srgb,var(--acc1) 35%,transparent))}
+h2.ttl{padding-bottom:16px;background:linear-gradient(90deg,var(--acc1),var(--acc2)) center bottom/72px 4px no-repeat!important}
+h2.ttl.left{background-position:left bottom!important}
+body[data-look=home] #sns h2.ttl{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.55)) center bottom/72px 4px no-repeat!important}
+body[data-look=home] #sns h2.ttl::before{filter:none}
+
+/* 카드: 테두리를 두 색 그라데이션으로, 안쪽 모서리에 옅은 번짐 */
+.stats div,.go a,li.it,.up-list li,.detail,body[data-look=home] .fol a,#log .lstats div,#log .lgo a{border:1.5px solid transparent!important;background:radial-gradient(260px 150px at 100% 0%,color-mix(in srgb,var(--pale) 60%,transparent),transparent 70%) padding-box,var(--g-card) padding-box,linear-gradient(135deg,var(--edge),color-mix(in srgb,var(--acc2) 55%,#fff)) border-box!important}
+body[data-look=home] #official .st{border:1.5px solid transparent!important;background:radial-gradient(280px 170px at 100% 0%,color-mix(in srgb,var(--pale) 65%,transparent),transparent 70%) padding-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--edge),color-mix(in srgb,var(--acc2) 55%,#fff)) border-box!important}
+body[data-look=home] #official .st .when{left:-1.5px}
+
+/* 버튼: 은은하게 흐르는 그라데이션 */
+body .btn{background:linear-gradient(110deg,var(--rose),var(--rose2) 50%,var(--rose))!important;background-size:200% 100%!important}
+@media(prefers-reduced-motion:no-preference){body .btn{transition:transform .2s ease,box-shadow .2s ease,background-position .6s ease}body .btn:hover{background-position:100% 0!important}}
+
+/* SNS 띠: 같은 색 안에서 빛 번짐과 반짝이 */
+body[data-look=home] #sns{background:radial-gradient(700px 360px at 50% 0%,rgba(255,255,255,.07),transparent 70%),var(--g-main)!important}
+body[data-look=home] #sns .wrap::before{content:"";position:absolute;width:clamp(60px,8vw,104px);aspect-ratio:1;top:-10px;left:0;background:#fff;opacity:.28;-webkit-mask:var(--spark3) center/contain no-repeat;mask:var(--spark3) center/contain no-repeat;pointer-events:none}
+
+/* 아래 안내문: 위에 그라데이션 선 */
+body[data-look=home] footer,footer.foot{border-top:0!important;background:linear-gradient(90deg,var(--acc1),var(--acc2)) top/100% 3px no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--pale) 35%,transparent),transparent 80%)}
+/* v5.2: SNS 4장 균형 배치 */
+body[data-look=home] #sns .sns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1120px}
+body[data-look=home] #sns .sns a{max-width:none}
+@media(max-width:1000px){body[data-look=home] #sns .sns{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}}
+@media(max-width:560px){body[data-look=home] #sns .sns{grid-template-columns:1fr;max-width:340px}}
+
+/* v5.3: 제목·큰 숫자 안쪽 글자도 같은 글꼴 (숫자·단위 섞임 방지) */
+body h1 *:not(.np):not(.pen),body h2 *:not(.np):not(.pen),body h3 *:not(.np):not(.pen),body h4 *:not(.np):not(.pen),body .disp *:not(.np):not(.pen),body dt *:not(.np):not(.pen),body th *:not(.np):not(.pen),body .btn *:not(.np):not(.pen),body .logo *:not(.np):not(.pen),body nav a *:not(.np):not(.pen),body .year-h *:not(.np):not(.pen),body .lnk *:not(.np):not(.pen),body .stats div b *:not(.np):not(.pen),body .lstats b *:not(.np):not(.pen),body .go a b *:not(.np):not(.pen),body .lgo b *:not(.np):not(.pen),body .fol b *:not(.np):not(.pen),body .nums b *:not(.np):not(.pen),body .sns b *:not(.np):not(.pen),body .games b *:not(.np):not(.pen),body .ticket .stub b *:not(.np):not(.pen),body .recap .row b *:not(.np):not(.pen),body .best figcaption b *:not(.np):not(.pen),body .bl b *:not(.np):not(.pen),body .badge .name *:not(.np):not(.pen){font-family:inherit!important;font-weight:inherit!important}
+/* v5.4: SNS 5장 — 넓은 화면 3+2, 가운데 정렬 */
+body[data-look=home] #sns .sns{display:flex;flex-wrap:wrap;justify-content:center;max-width:1000px}
+body[data-look=home] #sns .sns a{flex:0 1 calc((100% - 36px)/3);min-width:0}
+@media(max-width:1000px){body[data-look=home] #sns .sns{max-width:640px}body[data-look=home] #sns .sns a{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){body[data-look=home] #sns .sns{max-width:340px}body[data-look=home] #sns .sns a{flex-basis:100%}}
+
+/* ===== v6 (2026-12-20): 다른 홈페이지들에서 좋은 점만 골라 미우뮤 로그에 맞게 새로 그림 =====
+   떠 있는 둥근 메뉴 막대(Linktree, Awwwards 포트폴리오), 옅은 점 무늬 배경·현재 위치 표시(hololive 공식),
+   맨 위로 버튼(にじさんじ 공식), 버튼 옆 개수 상자(Awwwards 목록 탭), 카드에 올리면 살짝 뜨기(bento·Linktree 카드) */
+/* 1) 떠 있는 둥근 메뉴 막대 */
+nav.top,body[data-look=home]>nav{top:10px;margin:12px auto 0!important;width:min(1180px,calc(100% - 24px));border-radius:22px;overflow:hidden;background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;box-shadow:0 10px 30px rgba(124,46,0,.10),0 0 0 1px color-mix(in srgb,var(--edge) 45%,transparent)!important}
+nav.top::after,body[data-look=home]>nav::after{height:3px!important}
+@media(max-width:560px){nav.top,body[data-look=home]>nav{width:calc(100% - 12px);margin-top:6px!important;border-radius:16px}}
+/* 2) 옅은 점 무늬 배경 */
+body{background:radial-gradient(circle,color-mix(in srgb,var(--edge) 30%,transparent) 1.1px,transparent 1.7px) 0 0/24px 24px,radial-gradient(1000px 680px at -8% -4%,color-mix(in srgb,var(--acc1) 14%,transparent),transparent 70%),radial-gradient(900px 760px at 108% 34%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 70%),radial-gradient(1000px 700px at 26% 108%,color-mix(in srgb,var(--pale) 45%,transparent),transparent 70%),var(--g-page) no-repeat,var(--bg);background-attachment:scroll,fixed,fixed,fixed,scroll,scroll}
+/* 3) 현재 위치 표시 (v5.js가 각 페이지 머리에 넣어요) */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:14px;color:var(--mute)}
+.crumb a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+.crumb a:hover,.crumb a:focus-visible{color:var(--rose);border-bottom-color:currentColor}
+.crumb .sep{opacity:.6}
+.crumb [aria-current]{color:var(--rose);font-weight:700}
+/* 4) 맨 위로 버튼 (v5.js가 넣어요) */
+.totop{position:fixed;right:18px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--g-main);color:#fff!important;font-size:22px;font-weight:800;line-height:1;text-decoration:none;box-shadow:0 10px 24px rgba(124,46,0,.25);opacity:0;visibility:hidden;transform:translateY(10px)}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:focus-visible{outline:3px solid var(--acc1);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.totop{transition:opacity .2s,transform .2s,visibility .2s}}
+@media print{.totop{display:none}}
+/* 5) 버튼 옆 개수 상자 */
+.ctrl button .cnt{display:inline-block;margin-left:6px;padding:0 6px;min-width:1.6em;border:1px solid currentColor;border-radius:6px;font-size:.78em;line-height:1.5;font-variant-numeric:tabular-nums;opacity:.8}
+/* 6) 카드에 올리면 살짝 뜨기 */
+@media(prefers-reduced-motion:no-preference){
+ .go a,body[data-look=home] .fol a,.stats>div,body[data-look=home] .nums>div{transition:transform .2s ease,box-shadow .2s ease}
+ .go a:hover,.go a:focus-visible,body[data-look=home] .fol a:hover,body[data-look=home] .fol a:focus-visible{transform:translateY(-3px)}
+ .stats>div:hover,body[data-look=home] .nums>div:hover{transform:translateY(-2px);box-shadow:0 12px 26px var(--glow)}
+}
+/* 7) 홈 위쪽 다음 일정 (Yaya Han 공식 사이트처럼 다가오는 행사를 첫 화면에). 공식 활동 카드(.st/.go 등)와 이름이 겹치지 않게 nu- 이름만 써요 */
+body[data-look=home] a.nextup{position:relative;z-index:1;display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;width:auto;max-width:100%;margin:0 0 14px;padding:7px 16px 7px 7px;border:0!important;border-radius:999px;background:#fff!important;color:var(--ink)!important;text-decoration:none!important;font-size:15px;line-height:1.35;box-shadow:0 6px 18px var(--glow),0 0 0 1px color-mix(in srgb,var(--edge) 60%,transparent)}
+body[data-look=home] a.nextup[hidden]{display:none!important}
+body[data-look=home] a.nextup::before,body[data-look=home] a.nextup::after{content:none!important;display:none!important}
+body[data-look=home] a.nextup>span{display:inline-block!important;position:static!important;margin:0!important;padding:0;border:0!important;background:none;white-space:nowrap;line-height:1.35;transform:none!important}
+body[data-look=home] a.nextup>span::before,body[data-look=home] a.nextup>span::after{content:none!important}
+body[data-look=home] a.nextup .nu-k{padding:3px 11px!important;border-radius:999px;background:var(--g-main)!important;color:#fff;font-weight:700;font-size:13px}
+body[data-look=home] a.nextup .nu-d{color:var(--rose);font-weight:700;font-variant-numeric:tabular-nums}
+body[data-look=home] a.nextup .nu-t{font-weight:700;color:var(--ink)}
+body[data-look=home] a.nextup .nu-s,body[data-look=home] a.nextup .nu-m{color:var(--mute);font-size:14px}
+body[data-look=home] a.nextup .nu-a{color:var(--rose);font-weight:800}
+body[data-look=home] a.nextup:hover,body[data-look=home] a.nextup:focus-visible{box-shadow:0 10px 24px var(--glow2),0 0 0 1px var(--edge)}
+body[data-look=home] a.nextup:focus-visible{outline:3px solid var(--acc1);outline-offset:3px}
+@media(max-width:480px){body[data-look=home] a.nextup{border-radius:18px;padding:8px 12px 8px 8px}}
+
+/* 8. 레트로 그림 배경 (단색 대신) */
+body{background:url("bg-retro.svg") 0 0/520px 520px repeat,linear-gradient(rgba(194,65,12,.045) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(194,65,12,.045) 1px,transparent 1px) 0 0/26px 26px,radial-gradient(1000px 680px at -8% -4%,color-mix(in srgb,var(--acc1) 12%,transparent),transparent 70%),radial-gradient(900px 760px at 108% 34%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 70%),var(--g-page) no-repeat,var(--bg)!important;background-attachment:scroll!important}
+body[data-look=home] #cos,body[data-look=home] #official{background:color-mix(in srgb,var(--bg2) 92%,#fff)!important}
+
+/* 9. 글 목록은 반투명 흰 칸 위에 (배경 그림과 안 겹치게) */
+body[data-look=log]>div.wrap>section.blk,body[data-look=log] #tl>section{background:rgba(255,255,255,.88);border:1px solid color-mix(in srgb,var(--edge) 55%,transparent);border-radius:24px;box-shadow:0 10px 30px rgba(169,65,0,.06);padding:clamp(20px,3vw,34px) clamp(16px,3vw,36px)!important;margin-top:clamp(22px,3vw,34px)}
+body[data-look=log]>div.wrap>section.blk>h2.ttl:first-child{padding-top:40px}
+
+/* 휴대폰 (2026-12-23): 글자 크기 자동 확대 막기, 손가락으로 누르는 버튼은 높이 36px 이상, 고정 버튼은 아이폰 아래 홈 막대 피하기 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:rgba(194,65,12,.15)}
+@media(pointer:coarse){
+.crumb a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;margin:-8px -8px}
+a.intro{min-height:36px!important}
+a.c,a.t{min-height:36px}
+.m a,.detail a,small a,span>a{padding-block:8px}
+}
+.totop{bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px))}
+/* 휴대폰에서는 위쪽 메뉴가 화면을 3분의 1쯤 가려서 따라 내려오지 않게 둠 (맨 위로 버튼으로 이동) */
+@media(max-width:640px){nav.top,body[data-look=home]>nav{position:static!important}}
+/* 줄 끝에 글자 한두 개만 혼자 떨어지지 않게 (지원하는 브라우저에서) */
+p,li,dd,small,h3,figcaption,.m,.lnote,.lead{text-wrap:pretty}
+.nums b,.nums small{display:block;text-wrap:balance}

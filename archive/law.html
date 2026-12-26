@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>미우뮤 법전 · 미우뮤 로그</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+@font-face{font-family:"Jua";src:url("../assets/fonts/jua.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/montserrat-800.woff2") format("woff2");font-weight:800;font-display:swap}
+.lw{max-width:760px;margin:clamp(12px,3vw,28px) auto 0}
+.lw-book{position:relative;background:#fffdf9;color:#2a1a10;border-radius:6px 14px 14px 6px;box-shadow:0 1px 2px rgba(60,30,10,.18),0 18px 40px rgba(60,30,10,.2);padding:clamp(28px,6vw,56px) clamp(20px,6vw,60px) clamp(28px,5vw,48px) clamp(30px,7vw,72px);line-height:1.75;font-size:16px}
+.lw-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(10px,2vw,16px);border-radius:6px 0 0 6px;background:linear-gradient(90deg,#9a3412,#c2410c 60%,#e0763a)}
+.lw-no{display:flex;justify-content:space-between;font-family:"Montserrat","Jua",sans-serif;font-weight:800;font-size:11px;letter-spacing:.18em;color:#b4652d}
+body .lw h1.lw-t{margin:18px 0 4px;text-align:center;font-family:"Jua",sans-serif!important;font-weight:400;font-size:clamp(36px,8vw,52px);line-height:1.1;letter-spacing:0;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12;background:none!important}
+.lw-sub{margin:0;text-align:center;color:#8a5a3a;font-size:14px}
+.lw-t::after{content:"";display:block;width:2.6em;height:4px;margin:.4em auto 0;background:linear-gradient(90deg,#f06a1a,#c2410c);border-radius:1em}
+.lw-ch{margin-top:34px}
+.lw-top .lw-a{margin:14px 0 4px;outline:2px solid #c2410c;outline-offset:10px;border-radius:12px}
+body .lw-ch h2{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #e6c7a3;font-family:"Jua",sans-serif!important;font-weight:400;font-size:22px;color:#7c2d12;text-align:left;background:none}
+body .lw-ch h2::before,body .lw-ch h2::after{content:none!important;display:none!important}
+.lw-ch h2 span{color:#c2410c}
+.lw-a{padding:14px 0 16px;border-bottom:1px dashed #e6c7a3}
+.lw-a:last-child{border-bottom:0}
+body .lw-a h3{margin:0 0 4px;font-family:"Jua",sans-serif!important;font-weight:400;font-size:18px;color:#5a3a24}
+.lw-a h3 b{font-weight:400;color:#c2410c;margin-right:2px}
+.lw-a p{margin:0}
+.lw-q{text-wrap:pretty;margin:10px 0 0;padding:10px 14px;border-left:4px solid #f0a46a;border-radius:0 10px 10px 0;background:#fff4e8;font-size:15px}
+.lw-k{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:#c2410c;color:#fff;font-family:"Jua",sans-serif;font-size:12px;line-height:1.7;vertical-align:1px}
+.lw-q q{quotes:"「" "」";color:#2a1a10;word-break:keep-all;overflow-wrap:anywhere}
+.lw-q .lw-src{display:block;margin-top:4px;padding-block:6px;color:#9a3412;font-size:13px}
+.lw-q a{display:block;width:fit-content;margin-top:4px;padding-block:6px;color:#9a3412;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lw-end{margin:30px 0 0;text-align:center;font-family:"Jua",sans-serif;color:#7c2d12;font-size:17px}
+.lw-end a{color:#c2410c}
+.lw-note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.lw-book{font-size:15px}.lw-q{font-size:14px}}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="law">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html" aria-current="page">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<section class="lw" aria-labelledby="lwTitle">
+ <div class="lw-book">
+  <div class="lw-no"><span>MIUMYU LOG</span><span>CODE OF MINGNA</span></div>
+  <h1 class="lw-t" id="lwTitle">미우뮤 법전</h1>
+  <p class="lw-sub">밍나계약서 시행 세칙 · 근거 조문은 미우뮤 본인 X 글</p>
+  <section class="lw-ch lw-top"><h2><span>최우선 조항</span></h2>
+   <article class="lw-a">
+    <h3><b>제0조</b> (오시헨 금지)</h3>
+    <p>밍나는 미우뮤에게서 다른 오시로 갈아타지 아니한다. 이 조항은 이 법전의 모든 조항에 앞선다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>가장 중요한 조항.. 그건 바로 / 오시헨 시 사형&lt;&lt;&lt;</q><a href="https://x.com/miumyu_3rd/status/2135711840688902225" target="_blank" rel="noopener">미우뮤, 26.12.23 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제1장</span> 총칙</h2>
+   <article class="lw-a">
+    <h3><b>제1조</b> (계약의 성립)</h3>
+    <p>미우뮤를 팔로우한 순간, 매달 일정량의 가챠운을 상납하는 계약이 성립한다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>저를 팔로우한 순간 / 월 일정량의 가챠운을 상납하는 계약이 채결된거거든요..</q><a href="https://x.com/miumyu_cosplay/status/1881895719533252734" target="_blank" rel="noopener">미우뮤, 25.1.22 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제2조</b> (해지 금지)</h3>
+    <p>제1조의 계약은 어떠한 사유로도 무를 수 없다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>이건 무를 수 없음 👍</q><a href="https://x.com/miumyu_cosplay/status/1881895719533252734" target="_blank" rel="noopener">미우뮤, 25.1.22 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제3조</b> (밍나 신고 의무)</h3>
+    <p>밍나는 미우뮤를 만나면 자신이 밍나임을 반드시 밝힌다. 밝힌 밍나에게는 나데나데가 지급된다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>밍나면 밍나라고 말 꼭 해주기!! 매우중요</q><a href="https://x.com/miumyu_3rd/status/2128817875582627864" target="_blank" rel="noopener">미우뮤, 26.12.4 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제2장</span> 가챠</h2>
+   <article class="lw-a">
+    <h3><b>제4조</b> (가챠의 성격)</h3>
+    <p>가챠는 중독이 아니라 엄연한 학술 활동으로 본다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>가챠중독이아니라<wbr>엄연히<wbr>레포트준비의<wbr>일환입니다</q><a href="https://x.com/miumyu_cosplay/status/1933170940994809928" target="_blank" rel="noopener">미우뮤, 25.6.12 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제5조</b> (명함의 효력)</h3>
+    <p>밍뮤의 명함을 지갑에 넣고 다니는 자는 가챠 확률 상승 버프를 받는다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>지갑에 넣어두면 행운(?) 버프가 생김</q><a href="https://x.com/miumyu_cosplay/status/1973613327399182797" target="_blank" rel="noopener">미우뮤, 25.10.2 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제6조</b> (천장 캐릭터의 지위)</h3>
+    <p>천장을 쳐서 데려온 캐릭터도 똑같이 사랑해야 한다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>천장이라도 사랑할 수 밖에🥺</q><a href="https://x.com/miumyu_3rd/status/2029484652097077667" target="_blank" rel="noopener">미우뮤, 26.3.5 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제3장</span> 배지</h2>
+   <article class="lw-a">
+    <h3><b>제7조</b> (배지 소지자의 감시 회피)</h3>
+    <p>배지를 가진 밍나는 상시 감시된다. 하지만 당일날 픽뚫이 발생할 경우 불쌍한 밍나를 위해 밍뮤가 감시를 잠깐 멈춰준다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><span>배지를 가지고 있어도 감시를 피하는 조항을 만들어 달라는 밍나의 청원이 있었음</span><span class="lw-src">어느 한 밍나의 요청사항, 26.12.23</span></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>부칙</span></h2>
+   <article class="lw-a">
+    <h3><b>부칙 제1조</b> (출석 독촉)</h3>
+    <p>행사 공지가 뜨면 밍나는 서둘러 간다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>뭐얏 아직 마감 안 쳤다~~ 얼른 와랏</q><a href="https://x.com/miumyu_3rd/status/2108815621433839964" target="_blank" rel="noopener">미우뮤, 26.10.10 X 부계</a></blockquote>
+   </article>
+   <article class="lw-a"><h3><b>부칙 제2조</b> (시행일)</h3><p>이 법전은 밍나가 미우뮤를 팔로우한 날부터 시행한다. 밍나계약서와 함께 읽는다.</p></article>
+  </section>
+  <p class="lw-end">이상. <a href="contract.html">아직 계약 안 했다면 밍나계약서로 →</a></p>
+ </div>
+ <p class="lw-note">조항은 장난으로 지은 것이고, 근거 조문은 미우뮤 본인 글을 그대로 옮겼습니다.</p>
+</section>
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+</footer>
+</div>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

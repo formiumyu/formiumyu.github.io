@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>제작자 소개란 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.maker{max-width:44em;margin:8px auto 0}
+.maker>p{text-align:center;font-weight:700;color:var(--ink);font-synthesis:weight}
+.maker p{font-size:17px;line-height:1.8;margin:0 0 1em}
+.talk{text-align:center}
+.talk>p{font-size:17px;line-height:1.8;margin:0 auto 22px;max-width:34em}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:6px 0 22px}
+.me div{padding:14px 18px;border:1px solid var(--line);border-radius:14px}
+.me dt{color:var(--mute);font-size:14px;margin-bottom:2px}
+.me dd{margin:0;font-weight:700;font-size:18px;font-synthesis:weight}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<style>
+@font-face{font-family:"SolPen";src:url("../assets/fonts/nanum-pen-latin.woff2") format("woff2");font-display:swap}
+body header.page p.sol{font-family:"SolPen","Nanum Pen Script",cursive!important;font-weight:400!important;font-size:clamp(88px,14vw,132px);line-height:1;color:#c2410c;-webkit-text-stroke:2.5px #c2410c;paint-order:stroke fill;margin:10px 0 24px;transform:skewX(-20deg)!important}
+</style>
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="note">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html" aria-current="page">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="ABOUT THE MAKER">제작자 <span>소개란</span></h1>
+<p class="sol" lang="en">Sol</p>
+</header>
+<section class="blk">
+<div class="maker" id="makerNote">
+<dl class="me">
+<div><dt>이름</dt><dd>유기현</dd></div>
+<div><dt>생년월일</dt><dd>2010/10/17</dd></div>
+<div><dt>키</dt><dd>176</dd></div>
+<div><dt>몸무게</dt><dd>55</dd></div>
+</dl>
+<p>제작자는 미우뮤를 좋아한지 얼마 안된 뉴비 밍나입니다!<br>가장 좋아하는 코스는 데니아 입니다! 잘 부탁해요 여러분</p>
+</div>
+</section>
+<section class="blk talk" id="talk" aria-labelledby="h-talk">
+<h2 id="h-talk" class="ttl" data-en="Contact">소통창구</h2>
+<p>사이트 오류 제보나 하고 싶은 말은 제작자 X 계정 DM으로 보내 주세요.</p>
+<a class="btn" href="https://x.com/Sols_arcana" target="_blank" rel="noopener">X @Sols_arcana</a>
+</section>
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+</footer>
+</div>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

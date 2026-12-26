@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk=' 'sha256-HP159kaDquaWIcyU851WO8U27m47Uh17s2TvrIDqEBw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>밍나 계약서 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--red:#c8321e;--or:#c2410c}
+@font-face{font-family:"Jua";src:url("../assets/fonts/jua.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/montserrat-800.woff2") format("woff2");font-weight:800;font-display:swap}
+.mc{max-width:794px;margin:clamp(12px,3vw,28px) auto 0}
+.sheet{container-type:inline-size;position:relative;width:100%;aspect-ratio:210/297;background:#fffdf9;color:#2a1a10;box-shadow:0 1px 2px rgba(60,30,10,.18),0 18px 40px rgba(60,30,10,.22);border-radius:2px;display:flex;flex-direction:column}
+.page{position:relative;flex:1;display:flex;flex-direction:column;padding:9.5cqw 10cqw 8cqw;font-size:max(12px,2.3cqw);line-height:1.75}
+.page::before{content:"";position:absolute;inset:4.6cqw;border:.25cqw solid #d9a77a;box-shadow:0 0 0 .9cqw #fffdf9,0 0 0 1.05cqw #ecc9a6;pointer-events:none}
+.no{display:flex;justify-content:space-between;font-family:"Montserrat","Jua",sans-serif;font-weight:800;font-size:.62em;letter-spacing:.18em;color:#b4652d}
+.ttl{margin:1.6em 0 .3em;text-align:center;font-family:"Jua",sans-serif;font-weight:400;font-size:2.4em;line-height:1.1;letter-spacing:0;text-indent:0;color:#7c2d12}
+.ttl::after{content:"";display:block;width:3.2em;height:.08em;margin:.45em auto 0;background:linear-gradient(90deg,#f06a1a,var(--or));border-radius:1em}
+.mc-list{list-style:none;margin:2.2em 0 0;padding:0;border-top:1px solid #e6c7a3}
+.mc-list li{display:grid;grid-template-columns:4.4em 1fr;gap:0 .4em;padding:.85em 0;border-bottom:1px dashed #e6c7a3}
+.mc-list li b{font-family:"Jua",sans-serif;font-weight:400;color:var(--or)}
+.when{margin:auto 0 0;padding-top:2em;text-align:center;letter-spacing:.06em;color:#5a3a24}
+.mc-sign{margin:1.8em 0 0;display:grid;gap:.9em}
+.mc-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8em;margin-left:auto;width:min(100%,24em)}
+.mc-row .k{color:#8a5a3a;font-size:.92em}
+.mc-row .v,.mc-in{font-family:"Jua",sans-serif;font-size:1.15em;color:#2a1a10;text-align:center;border-bottom:1px solid #b98a62;padding:.1em .3em}
+.mc-in{width:100%;border:0;border-bottom:2px solid var(--or);background:transparent;font-weight:400;line-height:1.5}
+.mc-in::placeholder{color:#c9a98c}
+.mc-in:focus-visible{outline:3px solid #fdba74;outline-offset:2px;border-radius:4px}
+.mc-seal{position:relative;display:inline-grid;place-items:center;width:3em;height:3em;color:#8a5a3a}
+.mc.done .mc-seal{color:transparent}
+.mc-seal i{position:absolute;inset:0;display:grid;place-items:center;border:.16em solid var(--red);border-radius:50%;color:var(--red);font-family:"Jua",sans-serif;font-style:normal;font-size:.82em;letter-spacing:-.02em;line-height:1;transform:rotate(-14deg);opacity:0;background:radial-gradient(circle,rgba(200,50,30,.1),rgba(200,50,30,.04) 70%);box-shadow:inset 0 0 0 .12em rgba(255,250,242,.9),inset 0 0 0 .22em rgba(200,50,30,.55)}
+.mc.done .mc-seal i{opacity:.9;animation:mcPress .45s cubic-bezier(.2,1.6,.4,1) both}
+.mc.done .mc-seal.me i{animation-delay:.25s}
+.mc-big{position:absolute;right:12cqw;bottom:31cqw;padding:.35em .6em;border:.18em double var(--red);border-radius:.4em;color:var(--red);font-family:"Jua",sans-serif;font-size:max(20px,4.6cqw);letter-spacing:.12em;line-height:1;transform:rotate(-16deg);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.mc.done .mc-big{opacity:.85;animation:mcSlam .5s cubic-bezier(.2,1.5,.4,1) .45s both}
+.mc.done .sheet{animation:mcShake .35s ease .5s}
+.mc-go{display:flex;justify-content:center;margin:22px 0 0}
+.mc-btn{appearance:none;border:0;border-radius:999px;min-height:44px;padding:11px 28px;background:linear-gradient(110deg,#f06a1a,var(--or));color:#fff;font-family:"Jua",sans-serif;font-size:18px;cursor:pointer;box-shadow:0 6px 16px rgba(194,65,12,.28)}
+.mc-btn:hover{filter:brightness(1.05)}.mc-btn:focus-visible{outline:3px solid #fdba74;outline-offset:3px}
+.mc-btn[disabled]{cursor:default;background:#d6b89a;box-shadow:none}
+.mc-msg{min-height:1.5em;margin:10px 0 0;text-align:center;font-family:"Jua",sans-serif;font-size:18px;color:light-dark(#9a3412,#fdba74)}
+.mc-priv{margin:4px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+@keyframes mcPress{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
+@keyframes mcSlam{0%{opacity:0;transform:rotate(-16deg) scale(2.6)}55%{opacity:.95;transform:rotate(-16deg) scale(.9)}100%{opacity:.85;transform:rotate(-16deg) scale(1)}}
+@keyframes mcShake{0%,100%{transform:none}30%{transform:translate(1px,2px)}60%{transform:translate(-1px,-1px)}}
+@media (prefers-reduced-motion:reduce){.mc.done .mc-seal i,.mc.done .mc-big,.mc.done .sheet{animation:none}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff!important}nav.top,footer.foot,.mc-go,.mc-msg,.mc-priv,.bgm,#bgmBtn,#bgmGate{display:none!important}body .wrap{padding:0!important;max-width:none!important}.mc{max-width:none}.sheet{width:210mm;height:297mm;aspect-ratio:auto;box-shadow:none;border-radius:0}.page{font-size:4.8mm}.mc-seal i,.mc-big{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.mc-msg{color:#9a3412!important}.mc-priv{color:var(--mute)}
+body .mc h1.ttl{font-family:"Jua",sans-serif!important;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12;background:none!important}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="contract">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html" aria-current="page">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<section class="mc" id="mingnaContract" aria-labelledby="mcTitle">
+ <div class="sheet">
+  <div class="page">
+   <div class="no"><span>MIUMYU LOG</span><span>CONTRACT</span></div>
+   <h1 class="ttl" id="mcTitle">밍나계약서</h1>
+   <ol class="mc-list">
+    <li><b>제1조</b><span>이 사이트를 연 순간, 귀하는 "밍나"가 됩니다.</span></li>
+    <li><b>제2조</b><span>밍나는 매달 가챠운의 일부를 미우뮤에게 상납합니다.</span></li>
+    <li><b>제3조</b><span>미우뮤는 얼굴도 이름도 다 기억합니다. 둘을 맞추지 못할 뿐입니다.</span></li>
+    <li><b>제4조</b><span>블리치 얘기가 시작되면 밍나는 끝까지 들어 줍니다.</span></li>
+    <li><b>제5조</b><span>밍나는 무조건적인 칭찬과 지지만 보냅니다 (협박 아님).</span></li>
+    <li><b>제6조</b><span>행사 공지가 뜨면 밍나는 "얼른 와랏"에 응답할 의무가 있습니다.</span></li>
+    <li><b>제7조</b><span>이 계약은 해지할 수 없습니다. 헤헤</span></li>
+   </ol>
+   <p class="when" id="mcDate"></p>
+   <div class="mc-sign">
+    <div class="mc-row"><span class="k">계약자</span><span class="v">사신대행 미우뮤</span><span class="mc-seal me">(인)<i aria-hidden="true">미우뮤</i></span></div>
+    <div class="mc-row"><label class="k" for="mcName">밍나</label><span><input class="mc-in" id="mcName" maxlength="16" autocomplete="off" placeholder="이름 적기"><span class="v" id="mcSigned" hidden></span></span><span class="mc-seal">(인)<i aria-hidden="true">밍나</i></span></div>
+   </div>
+  </div>
+  <div class="mc-big" aria-hidden="true">계약 체결</div>
+ </div>
+ <div class="mc-go"><button type="button" class="mc-btn" id="mcBtn">계약하기</button></div>
+ <p class="mc-msg" id="mcMsg" role="status"></p>
+ <p class="mc-priv">적은 이름은 이 화면에만 보이고 어디에도 저장되지 않습니다.</p>
+</section>
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+</footer>
+</div>
+<script>
+{
+ const box=document.getElementById("mingnaContract"),inp=document.getElementById("mcName"),out=document.getElementById("mcSigned"),btn=document.getElementById("mcBtn"),msg=document.getElementById("mcMsg");
+ const d=new Date(); document.getElementById("mcDate").textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+ const sign=()=>{const n=inp.value.trim(); if(!n){msg.textContent="밍나 칸에 이름을 적어 주세요."; inp.focus(); return;}
+  out.textContent=n; out.hidden=false; inp.hidden=true; box.classList.add("done"); btn.disabled=true; btn.textContent="계약 완료!"; msg.textContent=n+", 당신은 이제 밍나입니다!";};
+ btn.addEventListener("click",sign); inp.addEventListener("keydown",e=>{if(e.key==="Enter")sign();});
+}
+</script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

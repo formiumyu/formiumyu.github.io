@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk=' 'sha256-up7iU+5Q3ts0IUmnXfTuR0LXyujNqmy7Ye8WYafbPfE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>글 기록 · 미우뮤 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:14px;margin:0 0 14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.mrow .mo{color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px;grid-row:span 3}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center}
+.bl span:first-child{display:block;height:11px;border-radius:0 4px 4px 0}
+.bl b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+.k1{background:var(--rose)}.k2{background:var(--rose2)}.k3{background:var(--mute)}
+.mrow.top .mo{color:var(--ink);font-weight:700}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="records">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html" aria-current="page">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="note.html">제작자 소개란</a></div></div></nav>
+<div class="wrap">
+<header class="page">
+<h1 data-en="RECORDS">글 <span>기록</span></h1>
+<div class="stats">
+<div class="r"><b id="rM"></b><span>본계 원글</span></div>
+<div><b id="rS"></b><span>부계 원글</span></div>
+<div><b id="rI"></b><span>인스타그램 게시물</span></div>
+</div>
+</header>
+
+<section class="blk" aria-labelledby="h-mon">
+<h2 id="h-mon" class="ttl" data-en="Posts">2026년 달별 글 수</h2>
+<p class="note">X는 1월 1일부터 12월 23일 오전 10시까지, 인스타그램은 12월 23일까지</p>
+<p class="leg"><span><i class="k1"></i>본계 <a href="https://x.com/miumyu_cosplay" target="_blank" rel="noopener">@miumyu_cosplay</a></span><span><i class="k2"></i>부계 <a href="https://x.com/miumyu_3rd" target="_blank" rel="noopener">@miumyu_3rd</a></span><span><i class="k3"></i>인스타그램 <a href="https://www.instagram.com/miumyu_cosplay/" target="_blank" rel="noopener">@miumyu_cosplay</a></span></p>
+<div id="mons"></div>
+</section>
+
+
+<footer class="foot">
+<p>팬이 만든 비공식 기록 · <span data-base></span></p>
+<p>2026년 1월 1일부터 X는 12월 23일 오전 10시까지, 인스타그램은 12월 23일까지(한국 시간) 올린 글입니다. 12월 14일 이후 X 글은 X 검색으로 셌습니다. 인스타그램은 프로필에 올라온 게시물을 셌고, 다른 계정과 함께 올린 공동 게시물 1개(10월)가 들어 있습니다.</p>
+</footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+{
+const main=[48,64,49,43,29,39,57,46,26,50,30,59], sub=[102,92,73,98,78,87,150,212,220,155,103,128], ig=[13,8,12,9,4,9,16,14,13,13,13,11];
+const sum=a=>a.reduce((x,y)=>x+y,0), n=x=>x.toLocaleString("ko-KR");
+const max=Math.max(...main,...sub,...ig), top=sub.indexOf(Math.max(...sub));
+rM.textContent=n(sum(main)); rS.textContent=n(sum(sub));
+rI.textContent=n(sum(ig));
+mons.innerHTML=main.map((m,i)=>`<div class="mrow"><span class="mo">${i+1}월</span><div class="bl" title="본계 ${m}개"><span class="k1" style="width:${m/max*100}%"></span><b>${m}</b></div><div class="bl" title="부계 ${sub[i]}개"><span class="k2" style="width:${sub[i]/max*100}%"></span><b>${sub[i]}</b></div><div class="bl" title="인스타그램 ${ig[i]}개"><span class="k3" style="width:${ig[i]/max*100}%"></span><b>${ig[i]}</b></div></div>`).join("");
+}
+</script>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>

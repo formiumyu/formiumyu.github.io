@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미우뮤 2026 연말정산</title>
+<meta name="claude:search" content="코스플레이어 미우뮤의 2026년 활동을 영수증 모양으로 정리한 팬 연말정산 페이지. 코스 수, 행사 참가, X 글 수, 반응 최고 글, 자랑거리, 게임별 비율과 월별 글 수를 큰 숫자와 막대로 보여준다. 연말 결산, 올해의 기록, 연간 리캡 같은 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff4f93,#2a0a1c);--band:light-dark(#1d0b16,#12050d);--paper:light-dark(#fffdf8,#fff7f0);--pink:#ff4f93;--ink:#1d0b16;--soft:light-dark(#ffe0ec,#3a1027);--lime:#d8ff3c;--muted:#6f5a66}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.num{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,8vw,96px);color:#fff}
+.hero .sub{color:#fff;font-size:clamp(17px,2vw,20px);max-width:30em;margin-top:18px}
+.hero .who{display:inline-block;margin-top:22px;background:var(--band);color:#fff;padding:8px 14px;border-radius:999px;font-size:15px}
+.receipt{background:var(--paper);color:var(--ink);padding:28px clamp(18px,3vw,34px) 34px;font-family:"Gowun Dodum","IBM Plex Sans KR",sans-serif;transform:rotate(1.2deg);box-shadow:0 30px 0 -14px rgba(29,11,22,.35);position:relative;
+--z:radial-gradient(circle at 10px 0,transparent 9px,var(--paper) 10px);
+-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 10px 10px,transparent 9px,#000 10px) bottom/20px 10px repeat-x;
+mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 10px 10px,transparent 9px,#000 10px) bottom/20px 10px repeat-x}
+.receipt .head{text-align:center;border-bottom:2px dashed #c9b7c0;padding-bottom:14px;margin-bottom:12px}
+.receipt .head b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;display:block}
+.receipt .head small{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dotted #d9cad2;font-size:16px}
+.row span:last-child{font-family:"Black Han Sans",sans-serif;font-size:clamp(22px,3vw,30px);white-space:nowrap}
+.row em{font-style:normal;font-size:13px;color:var(--muted);font-family:"IBM Plex Sans KR",sans-serif}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:3px double var(--ink)}
+.total b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,3.5vw,36px);color:var(--pink)}
+.barcode{height:44px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.barcode+small{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.2em}
+/* sections */
+.dark{background:var(--band);color:#fff}
+.paperband{background:var(--paper);color:var(--ink)}
+.soft{background:var(--soft);color:light-dark(var(--ink),#fff)}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:10px}
+.lead{max-width:44em;font-size:17px;opacity:.9;margin:0 0 28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.big{font-family:"Black Han Sans",sans-serif;font-size:clamp(64px,12vw,150px);line-height:.95;color:var(--lime)}
+.paperband .big,.soft .big{color:var(--pink)}
+.cap{font-size:15px;opacity:.85}
+/* event rank */
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.06);padding:12px 14px;border-radius:12px}
+.rank li:first-child{background:var(--lime);color:var(--ink)}
+.rank .n{font-family:"Black Han Sans",sans-serif;font-size:28px}
+.rank .c{font-family:"Black Han Sans",sans-serif;font-size:24px;white-space:nowrap}
+.rank small{display:block;font-size:13px;opacity:.8}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:22px}
+.tl div,.tl a{display:block;border-left:4px solid var(--pink);padding:4px 0 4px 12px;font-size:15px;color:inherit;text-decoration:none}
+.tl a small{display:block;font-size:12px;text-decoration:underline;opacity:.8}
+.tl a:hover,.tl a:focus-visible{background:rgba(255,79,147,.15)}
+.tl b{display:block;font-size:13px;color:var(--pink)}
+/* posts */
+.post{display:block;text-decoration:none;background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;position:relative}
+.post .rk{position:absolute;top:-14px;left:16px;background:var(--pink);color:#fff;font-family:"Black Han Sans",sans-serif;padding:4px 12px;border-radius:999px;font-size:18px}
+.post .t{font-size:20px;margin:10px 0 12px;font-weight:600;min-height:1.6em}
+.post .d{font-size:13px;color:var(--muted)}
+.post .stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.post .stats b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;color:var(--pink)}
+.post .go{display:inline-block;margin-top:12px;font-size:14px;text-decoration:underline}
+.post:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.post.first{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.post.first .t{font-size:clamp(28px,5vw,48px)}
+.post.first .stats b{font-size:clamp(34px,6vw,60px)}
+/* brag */
+.brag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.brag article{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px}
+.brag article.gold{background:var(--lime)}
+.brag h3{margin:0 0 6px;font-size:19px}
+.brag p{margin:0;font-size:15px}
+.brag .when{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+.brag a{font-size:14px}
+/* bars */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--pink);border-radius:0 6px 6px 0}
+.bar:first-child i{background:var(--lime);outline:2px solid var(--ink)}
+.bar span:last-child{font-family:"Black Han Sans",sans-serif;font-size:20px;text-align:end}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:10px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.months i{display:block;width:100%;background:var(--lime);border-radius:6px 6px 0 0}
+.months b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{background:var(--band);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
+.tags span.hi{background:var(--pink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.facts>div{background:rgba(255,255,255,.07);border-radius:14px;padding:16px}
+.facts .num{font-size:clamp(34px,5vw,50px);color:var(--lime)}
+.foot{font-size:14px;opacity:.85}
+.foot p{max-width:60em}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.receipt{transform:none}.post.first{grid-template-columns:1fr}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}.months{height:140px}}
+@media(prefers-reduced-motion:no-preference){.receipt{transition:transform .3s}.receipt:hover{transform:rotate(0)}}
+/* 차분한 어두운 테마 */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0f0e10;--band:#0f0e10;--paper:#1a181c;--soft:#141215;--pink:#d9507f;--lime:#e98aab;--ink:#ece8ea;--muted:#9a9398}
+.receipt{box-shadow:none;transform:none;border:1px solid rgba(255,255,255,.08)}
+.receipt .head{border-bottom-color:#3a363d}
+.row{border-bottom-color:#2e2a31}
+.hero .who{background:var(--paper)}
+.paperband{border-top:1px solid rgba(255,255,255,.06)}
+.soft{color:var(--ink)}
+.rank li:first-child,.brag article.gold{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--pink)}
+.bar:first-child i{outline:0}
+.bar i{background:#4a3a42}
+.tags span{background:#26232a}
+.tl a:hover,.tl a:focus-visible{background:#1d1a1f}
+.tl b{color:var(--lime)}
+.months i{background:#4a3a42}
+@media(prefers-reduced-motion:no-preference){.tl a{transition:transform .18s ease,background .18s ease,box-shadow .18s ease;transform-origin:left center}.tl a:hover,.tl a:focus-visible{transform:scale(1.06);position:relative;z-index:1;background:#1d1a1f;box-shadow:0 8px 24px rgba(0,0,0,.5);border-radius:0 10px 10px 0}.card,.post{transition:transform .18s ease}a.card:hover,a.card:focus-visible,a.post:hover,a.post:focus-visible{transform:scale(1.03)}}
+.tl a{cursor:pointer}
+/* 손맛 레이아웃 */
+.facts>div{background:none!important;border-radius:0;border-top:1px solid rgba(255,255,255,.14);padding:14px 0 0}
+.facts>div:nth-child(even){margin-top:28px}
+.post{background:none;border-top:1px solid rgba(255,255,255,.14);border-radius:0;padding:22px 0 6px}
+.post .rk{left:0;background:none;color:var(--pink);font-size:26px;padding:0;top:-16px;background:#0f0e10;padding-right:10px}
+.post.first{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:26px 22px;transform:rotate(-.6deg)}
+.post.first .rk{left:20px;padding:0 10px}
+.brag article{background:none;border-radius:0;border-top:1px solid rgba(255,255,255,.14);padding:16px 0 0}
+.brag article.gold{box-shadow:none;border-top:2px solid var(--pink)}
+.rank li,.rank li:first-child{background:none;box-shadow:none;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12)}
+.rank li:first-child .c,.rank li:first-child .n{color:var(--pink)}
+h2{letter-spacing:-.01em}
+.receipt{transform:rotate(1.5deg)}
+.receipt:before{content:"";position:absolute;top:-10px;left:50%;margin-left:-45px;width:90px;height:24px;background:rgba(232,214,190,.5);transform:rotate(-3deg);z-index:2}
+.lead{font-size:17px}
+body{word-break:keep-all;overflow-wrap:break-word}
+.n{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<a href="index.html" style="position:absolute;top:14px;left:max(5vw,16px);color:#fff;background:#1a181c;padding:8px 14px;border-radius:999px;font-size:15px;text-decoration:none">← 스토리로</a>
+<header class="band" style="padding-top:64px">
+ <div class="wrap hero">
+  <div>
+   <h1>미우뮤<br>2026<br>연말정산</h1>
+   <p class="sub">올해 입고, 가고, 올린 기록. X 본계·부계 글로 돌아보는 미우뮤의 1년 정산서.</p>
+   <span class="who">@miumyu_cosplay · @miumyu_3rd 밍뮤</span>
+  </div>
+  <div class="receipt" aria-label="2026년 정산 영수증">
+   <div class="head"><b>MIUMYU 2026</b><small>정산 기간 2026.01.01 ~ 12.13 · 마음·조회 수는 12.14 기준</small></div>
+   <div class="row"><span>코스프레 <em>사진작가·본인 글로 확인</em></span><span>44벌</span></div>
+   <div class="row"><span>행사·출연 <em>팝업·해외 포함</em></span><span>33회</span></div>
+   <div class="row"><span>본계 X 글 <em>답글·재게시 제외</em></span><span>519개</span></div>
+   <div class="row"><span>부계 밍뮤 글 <em>답글·재게시 제외</em></span><span id="subR">1,445개</span></div>
+   <div class="row"><span>본계 받은 마음</span><span>741,390</span></div>
+   <div class="row"><span>본계 조회수</span><span>11,803,621</span></div>
+   <div class="total"><span>많이 간 행사 1등</span><b>서울코믹월드</b></div>
+   <div class="barcode" aria-hidden="true"></div><small>THANK YOU 주공·관리자·함장·지휘관</small>
+  </div>
+ </div>
+</header>
+
+<section class="band dark" id="events">
+ <div class="wrap">
+  <h2>행사 33회, 1등은 서코</h2>
+  <p class="lead">공식 부스, 팝업, 콜라보 카페, 해외 행사까지. 본인 글이나 사진작가 글로 확인된 행사 기준이에요. 같은 행사의 이틀·사흘 참가는 1회예요.</p>
+  <div class="grid2">
+   <ol class="rank">
+    <li><span class="n">1</span><span>서울코믹월드<small>3월 율자 제레·브로냐 · 7월 진천우 · 8월 호무라 · 12월 데니아</small></span><span class="c">4회</span></li>
+    <li><span class="n">2</span><span>일러스타 페스<small>2월 스파키·엘리시아 · 8월 슈엔 수영복·루키아 · 10월 소이퐁</small></span><span class="c">3회</span></li>
+    <li><span class="n">2</span><span>명조 띵조 행사<small>1월 띵조카페 · 1월 캠퍼스위크 · 5월 띵조 페스티벌</small></span><span class="c">3회</span></li>
+    <li><span class="n">4</span><span>중국 행사<small>2월 베이징 IJOY · 7월 상하이 INZONE</small></span><span class="c">2회</span></li>
+    <li><span class="n">4</span><span>엔드필드 팝업<small>4월 GS25 · 9월 갤럭시 스토어, 둘 다 펠리카</small></span><span class="c">2회</span></li>
+   </ol>
+   <div>
+    <div class="big">33</div>
+    <p class="cap">본인 후기나 사진작가 글로 다녀온 게 확인된 행사만 넣었어요. 메로하우스 출근은 뺐어요. 남은 일정: 12월 19~20일 BEAVER ROCKS.</p>
+   </div>
+  </div>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<section class="band paperband" id="best">
+ <div class="wrap">
+  <h2>올해 코스프레 최고점</h2>
+  <p class="lead">본계 원글 중 마음(좋아요)이 가장 많았던 글. 숫자는 12월 14일 기준. 사진은 원본 X 글에서 확인해 주세요.</p>
+  <div class="grid3" id="posts"></div>
+ </div>
+</section>
+
+<section class="band soft" id="brag">
+ <div class="wrap">
+  <h2>최고의 비틱</h2>
+  <p class="lead">올해 자랑할 만한 순간들.</p>
+  <div class="brag" id="bragList"></div>
+ </div>
+</section>
+
+<section class="band dark" id="etc">
+ <div class="wrap">
+  <h2>기타 등등 통계</h2>
+  <div class="grid2">
+   <div>
+    <h3>사진 글, 무슨 게임이 많았나</h3>
+    <p class="cap">게임 태그나 캐릭터 이름이 적힌 사진 글 중 상위 10개 게임</p>
+    <div class="bars" id="games"></div>
+   </div>
+   <div>
+    <h3>월별 본계 원글</h3>
+    <p class="cap">2월이 가장 바빴고(64개), 7월이 뒤를 이었어요(57개)</p>
+    <div class="months" id="months"></div>
+   </div>
+  </div>
+  <div class="facts" style="margin-top:34px" id="facts"></div>
+  <h3 style="margin-top:34px">올해 입은 캐릭터 44벌 (사진작가 글과 본인 글로 확인된 것만, 처음 입은 순서)</h3>
+  <div class="tags" id="chars"></div>
+ </div>
+</section>
+
+<section class="band soft" id="followers">
+ <div class="wrap">
+  <h2>팔로워 83,659명</h2>
+  <p class="lead">X는 지난 팔로워 수를 보여주지 않아요. 그래서 본인이 올린 달성 글 날짜와 12월 14일 수치만 썼어요.</p>
+  <div class="grid2">
+   <div class="bars" id="fol"></div>
+   <div class="facts" style="color:var(--ink)">
+    <div style="background:var(--paper)"><div class="num" style="color:var(--pink)">66명</div><b>하루 평균 증가, 7만→8만</b><div class="cap">2월 9일~7월 11일, 152일에 1만 명</div></div>
+    <div style="background:var(--paper)"><div class="num" style="color:var(--pink)">23명</div><b>하루 평균 증가, 8만 이후</b><div class="cap">7월 11일~12월 14일, 156일에 3,659명</div></div>
+    <div style="background:var(--paper)"><div class="num" style="color:var(--pink)">8,232</div><b>부계 밍뮤 팔로워</b><div class="cap">12월 14일 기준</div></div>
+    <div style="background:var(--paper)"><div class="num" style="color:var(--pink)">9만</div><b>인스타그램</b><div class="cap">1월 21일 7만, 10월 4일 9만 달성 글</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="sub">
+ <div class="wrap">
+  <h2>본계 vs 부계 밍뮤</h2>
+  <p class="lead">같은 기준(2026.1.1~12.13, 답글·재게시 뺀 원글)으로 센 두 계정 비교.</p>
+  <div class="bars" id="cmp"></div>
+  <p class="cap" style="margin-top:16px">밍뮤 최고의 글: 10월 11일 <a href="https://x.com/miumyu_3rd/status/2109086144294232088" target="_blank" rel="noopener">"진짜 외운겁니다"</a> 5,765 마음 · 139,077 조회. 가장 많이 올린 요일은 두 계정 모두 일요일.</p>
+ </div>
+</section>
+
+<footer class="band dark foot" style="padding-top:0">
+ <div class="wrap">
+  <p>기준: 2026년 1월 1일부터 12월 13일까지(한국 시간) 본계 @miumyu_cosplay와 부계 @miumyu_3rd의 원글(답글·재게시 제외)이에요. 마음·조회·재게시 수는 2026년 12월 14일 기준이에요. 코스와 행사는 글에 캐릭터 이름이나 행사 공지가 남은 것만 넣었어요.</p>
+  <p>팬이 만든 비상업 정리 페이지입니다. 사진은 쓰지 않았고, 각 글은 X 원문 링크로 연결돼요.</p>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ko-KR');
+const U='https://x.com/miumyu_cosplay/status/';
+const posts=[
+ ['2008065428644589974','2026.01.05','😌😌✌️',32493,2515,510734],
+ ['2092631547946156233','2026.08.27','#bleach 絶望',18962,2036,257132],
+ ['2027991267288957179','2026.03.01','난 이게 제일 좋아',14056,1332,357233],
+ ['2047514813321150631','2026.04.24','GS25, 와야겠지?',9394,540,181207],
+ ['2103134698155438323','2026.09.24','#BLEACH 尸魂界で最も美しい卍解',8801,878,248584],
+ ['2007756658286657813','2026.01.04','#WutheringWaves',8353,575,102314],
+ ['2047618080076189955','2026.04.24','O.O',7954,528,87456]
+];
+document.getElementById('posts').innerHTML=posts.map((p,i)=>`<a class="post${i===0?' first':''}" href="${U+p[0]}" target="_blank" rel="noopener"><span class="rk">${i+1}위</span><div><div class="d">${p[1]}</div><div class="t">${esc(p[2])}</div></div><div><div class="stats"><span><b>${fmt(p[3])}</b> 마음</span><span><b>${fmt(p[5])}</b> 조회</span><span><b>${fmt(p[4])}</b> 재게시</span></div><span class="go">X에서 보기</span></div></a>`).join('');
+
+const brag=[
+ ['gold','4월 4일','FGO 공식방송 Vol.20 출연','페이트/그랜드 오더 공식방송에 수수께끼의 대행자 C.I.E.L로 등장. 본인 표현으로 "비틱하쟈".',''],
+ ['gold','10월 2~5일','호요랜드 2026','4일 동안 산드로네로 출연. 첫날 글은 7,444 마음.','2105820638430859317'],
+ ['gold','12월 4~6일','AGF 2026 스텔라 소라 부스','치토세로 사흘 출연. 본인 후기: "틈틈이 시간 내서 스토리 다 밀고 갔는데".','2129530106049704265'],
+ ['','6월 27~28일','acosta! 서울 부스 참가','공식 계정에 부스 참가자로 소개되고 밍뮤 부스(F열)를 운영. 사전 제작 물량 60% 이상 마감.',''],
+ ['','2월·7월','중국 행사 두 번','베이징 IJOY(2월, 파트너 十样潮玩)와 상하이 搭界INZONE(7월, 부스 참가)에 출연.',''],
+ ['','1월 31일~2월 1일','쿠키런: 킹덤 5주년 공식 페스티벌','골드치즈 쿠키로 이틀 출연.','2017486778601799698'],
+ ['','5월 23~24일','플레이엑스포 루나 부스','루나 부스에서 슈발리에로. 포토타임, 사인회, 체키 이벤트.',''],
+ ['','10월~11월','승리의 여신: 니케 4주년 광고','니케 4주년 광고 글 3편(10월 29일, 11월 11일 2편), 10월 31일 용산 옥외광고엔 모더니아로 방문.',''],
+ ['','2월 → 7월','팔로워 7만 → 8만','2월 9일 7만, 7월 11일 8만 돌파.','2075811207215521915'],
+ ['','2월','미우뮤 X 슈엔 굿즈','슈엔 굿즈를 통판으로만 출시.','2020074949789249867']
+];
+document.getElementById('bragList').innerHTML=brag.map(b=>`<article class="${b[0]}"><span class="when">${b[1]}</span><h3>${esc(b[2])}</h3><p>${esc(b[3])}</p>${b[4]?`<a href="${U+b[4]}" target="_blank" rel="noopener">X 원문</a>`:''}</article>`).join('');
+
+const games=[['니케',21],['FGO·타입문',19],['BLEACH',17],['명일방주·엔드필드',17],['붕괴3rd',16],['원신',15],['스타레일',14],['명조',11],['이환',6],['블루 아카이브',4]];
+const gm=games[0][1];
+document.getElementById('games').innerHTML=games.map(g=>`<div class="bar"><span>${g[0]}</span><i style="width:${g[1]/gm*100}%"></i><span>${g[1]}</span></div>`).join('');
+
+const months=[48,64,49,43,29,39,57,46,26,50,30,38];
+const mm=Math.max(...months);
+document.getElementById('months').innerHTML=months.map((v,i)=>`<div><b>${v}</b><i style="height:${v/mm*100}%"></i>${i+1}월</div>`).join('');
+
+const facts=[
+ ['52,681','본계 원글이 받은 재게시','원글 519개 합계'],
+ ['19시','가장 많이 올린 시간','새벽 2시~8시 전엔 0개'],
+ ['일요일','가장 많이 올린 요일','본계·부계 모두 일요일'],
+ ['232일','본계에 원글을 쓴 날','347일 중'],
+ ['675렙','니케 지휘관 레벨 (4월 자랑)','2월 2일 500 → 4월 13일 675'],
+ ['9월','BLEACH 팝업 보러 다시 도쿄로','본계 9월 17일 글. TGS와 콜라보 카페도 갈 예정이라고 씀'],
+ ['1,445','부계 밍뮤 원글','본계의 2.8배. 9월엔 한 달 220개'],
+ ['6,072,813','부계 밍뮤 조회수','원글 1,445개 합계'],
+ ['303일','부계에 원글을 쓴 날','347일 중']
+];
+document.getElementById('facts').innerHTML=facts.map(f=>`<div><div class="num">${f[0]}</div><b>${f[1]}</b><div class="cap">${f[2]}</div></div>`).join('');
+
+const chars=['카멜리아 (명조)','콜롬비나 (원신)','치사 (명조)','루파 (명조)','골드치즈 쿠키 (쿠키런)','리버렐리오 (니케)','유노 (명조)','스파키 (스타레일)','엘리시아 진아·인간의 율자 (붕괴3rd)','율자 제레 (붕괴3rd)','브로냐 (붕괴3rd)','C.I.E.L (FGO)','가넷 (이터널 리턴)','민트 사복 (니케)','펠리카 (엔드필드)','스파클 (스타레일)','자스민 (알라딘)','슈발리에 (루나: 월영의 전쟁)','에이메스 (명조)','슈엔 인기투표 ver (니케)','알트리아 캐스터 (FGO)','엘 페일 (DJMAX)','민트 아이돌 (니케)','모르간 (FGO)','진천우 (엔드필드)','완·매 (스타레일)','야호다 (원신)','아케미 호무라 (마도카☆마기카)','니샤 (이환)','슈엔 수영복 (니케)','루키아 백하벌 (BLEACH)','산드로네 (원신)','소이퐁 (BLEACH)','데스테리 (붕괴3rd)','모더니아 메이드 (니케)','블레이즈벨 (카오스 제로 나이트메어)','아키타입:어스 (FGO)','신데렐라 (니케)','AN-94 바니 (소녀전선)','프란체스카 (FSF)','치토세 (스텔라 소라)','아오코 (마법사의 밤)','앨리스 (마법사의 밤)','데니아 (명조)'];
+const hi=new Set(['C.I.E.L (FGO)','산드로네 (원신)','치토세 (스텔라 소라)']);
+document.getElementById('chars').innerHTML=chars.map(c=>`<span class="${hi.has(c)?'hi':''}">${esc(c)}</span>`).join('');
+
+function folChart(pts){
+ const W=340,H=178,X=d=>16+d/364*308,Y=v=>138-(v-66000)/20000*118;
+ const mk=[[0,'1월'],[90,'4월'],[181,'7월'],[273,'10월'],[364,'12월 말']];
+ let s=`<div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="본계 팔로워 그래프, 확인된 날짜 4개만 표시" style="display:block;max-width:520px;color:inherit;overflow:visible">`;
+ s+=`<line x1="16" y1="148" x2="324" y2="148" stroke="currentColor" stroke-opacity=".35"/>`;
+ s+=mk.map(m=>`<text x="${X(m[0])}" y="166" font-size="11" fill="currentColor" fill-opacity=".7" text-anchor="${m[0]===0?'start':m[0]===364?'end':'middle'}">${m[1]}</text>`).join('');
+ s+=`<polyline points="${pts.map(p=>X(p[0])+','+Y(p[2])).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[2])}" r="5" fill="currentColor"/><text x="${X(p[0])+(p[4]||0)}" y="${Y(p[2])+(p[3]||-11)}" font-size="12" font-weight="700" fill="currentColor" text-anchor="${p[5]||'middle'}">${p[1]} ${p[2].toLocaleString('ko-KR')}</text>`).join('');
+ return s+'</svg><p style="margin:6px 0 0;font-size:12px;opacity:.75">확인된 날짜만 표시했어요. 점 사이 선은 실제 변화가 아니라 두 날짜를 이은 것이에요.</p></div>';
+}
+const folPts=[[39,'2/9',70000,22,0,'start'],[190,'7/10',79800,22,8,'start'],[191,'7/11',80000,-12,-8,'end'],[347,'12/14',83659,-12,0,'end']];
+document.getElementById('fol').innerHTML=folChart(folPts);
+const cmp=[['원글',519,1445],['사진 글',370,580],['원글 쓴 날',232,303],['받은 마음',741390,212804],['조회수',11803621,6072813],['팔로워',83659,8232],['바쁜 달 글 수',64,220]];
+document.getElementById('cmp').innerHTML=cmp.map(c=>{const m=Math.max(c[1],c[2]);return `<div style="display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:15px"><span>${c[0]}</span><div style="display:grid;gap:3px"><div class="bar" style="grid-template-columns:3em minmax(0,1fr) 7.5em"><span>본계</span><i style="width:${c[1]/m*100}%;background:var(--pink);outline:0"></i><span style="font-size:17px">${c[1].toLocaleString('ko-KR')}</span></div><div class="bar" style="grid-template-columns:3em minmax(0,1fr) 7.5em"><span>밍뮤</span><i style="width:${c[2]/m*100}%;background:#4a3a42;outline:0"></i><span style="font-size:17px">${c[2].toLocaleString('ko-KR')}</span></div></div></div>`}).join('');
+
+const tl=[
+ ['1월 4일','띵조카페 · 카멜리아','2007727680058474828'],['1월 17일','원신 퀴즈쇼 · 콜롬비나','2012476212506214521'],['1월 18일','마텐데 · 치사','2012758691213410720'],['1월 25일','띵조 캠퍼스위크 · 루파','2015375172556173353'],['1월 31일~2월 1일','쿠키런 킹덤 5주년 페스티벌 · 골드치즈','2017928971669901629'],['2월 7~8일','베이징 IJOY · 리버렐리오·유노','2020453056941322303'],['2월 21~22일','일러스타 페스 10 · 스파키·엘리시아','2025134970550026621'],['3월 14~15일','서울코믹월드 · 율자 제레·브로냐','2033107659780727256'],['4월 4일','FGO 공식방송 · C.I.E.L','2040435766674038817'],['4월 11~12일','이터널 리턴 팝업 · 가넷','2043259698774954146'],['4월 24~25일','엔드필드 GS25 팝업 · 펠리카','2047514813321150631'],['4월 26일','스타레일 패션 퍼레이드 · 스파클','2048408659747918209'],['5월 5일','김포 어린이날 행사 · 자스민','2053453677344821700'],['5월 23~24일','플레이엑스포 · 슈발리에','2058001714473779485'],['5월 31일','띵조 페스티벌 · 에이메스','2061053101772353725'],['6월 27~28일','acosta! 서울 · 슈엔·알트리아 캐스터','2070814455865446429'],['7월 4일·11일','DJMAX 팝업 · 엘 페일','2073275859256135788'],['7월 5일','COSCON · 민트 사복·아이돌','2075084316418441548'],['7월 18~19일','서울코믹월드 · 진천우','2078355101400568272'],['7월 25~26일','상하이 搭界INZONE · 완·매·야호다','2080952728411627694'],['8월 15~16일','서울코믹월드 · 호무라','2088478424348381552'],['8월 21~23일','GGX 이환 PC바캉스 · 니샤','2091489711554736356'],['8월 29~30일','일러스타 페스 13 · 슈엔 수영복·루키아','2093934470256861197'],['9월 11~13일','엔드필드 X 갤럭시 스토어 · 펠리카','2099100139302564308'],['10월 2~5일','호요랜드 · 산드로네','2107073901130133898'],['10월 10일','일러스타 페스 14 · 소이퐁','2108882901131743737'],['10월 31일','붕괴3rd 콜라보 카페 · 데스테리','2116523632772231550'],['10월 31일','니케 4주년 용산 · 모더니아','2116475559375217090'],['11월 6~8일','카제나 콜라보 카페 · 블레이즈벨','2118964328842101051'],['11월 14일','네코비무 · 아키타입:어스','2121552021295972509'],['11월 28~29일','플래툰 컨벤션 · AN-94·신데렐라','2126589506992419074'],['12월 4~6일','AGF · 치토세','2129530106049704265'],['12월 13일','서울코믹월드 · 데니아','2132022722972831789']
+];
+document.getElementById('tl').innerHTML=tl.map(t=>`<a href="https://x.com/miumyu_cosplay/status/${t[2]}" target="_blank" rel="noopener"><b>${esc(t[0])}</b>${esc(t[1])}<small>X에서 사진 보기 ↗</small></a>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-9j4nj6DCguV3QACXZwfAB6KS4MyfVkSyJ6eXxDn2AHg=' 'sha256-+HmSI8wOSGu8b886CgizXKrbidL3Xq4cJLdvWqompkk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://bkjnpgzyyqvjqqkxedxd.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* 처음 들어올 때 본문이 잠깐 보이지 않게, 로딩 화면 배경을 먼저 깔아 둠 (bgm.js가 걷어 냄) */(function(){var a=null;try{a=sessionStorage.getItem("miumyu-bgm-asked")}catch(e){}if(!a){try{var n=window.name;if(n.indexOf("miumyuBGM:")===0&&JSON.parse(n.slice(10))["miumyu-bgm-asked"])a="1"}catch(e){}}if(!a){var d=document.documentElement;d.classList.add("bgm-pre");setTimeout(function(){d.classList.remove("bgm-pre")},5000)}})()</script>
+<style>html.bgm-pre{background:#fff7ed;background-image:linear-gradient(rgba(194,65,12,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(194,65,12,.08) 1px,transparent 1px);background-size:28px 28px}html.bgm-pre body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../assets/icon/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest?v=2">
+<meta name="theme-color" content="#fff7ed">
+<meta name="apple-mobile-web-app-title" content="미우뮤 로그">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>미우뮤 법전 · 미우뮤 로그</title>
+<meta name="description" content="재미로 만든 미우뮤 법전 (비공식 팬 사이트).">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+@font-face{font-family:"Jua";src:url("../assets/fonts/jua.woff2") format("woff2");font-display:swap;unicode-range:U+20-5F,U+61-7E,U+B7,U+D7,U+2013-2014,U+201C-201D,U+2605-2606,U+2661,U+2665,U+AC00-B878,U+B87A-D7A2}/*miu-sub*/@font-face{font-family:"Jua";src:url("../assets/fonts/jua-s.woff2") format("woff2");font-display:swap;unicode-range:U+20-5F,U+61-7E,U+B7,U+D7,U+2013-2014,U+201C-201D,U+2605-2606,U+2665,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC14-AC16,U+AC19,U+AC1C,U+AC24,U+AC70,U+AC74,U+AC77-AC78,U+AC80-AC81,U+AC83,U+AC8C,U+ACA0,U+ACA8-ACA9,U+ACAC,U+ACB0,U+ACB9,U+ACBC-ACBD,U+ACC1,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF1,U+ACF3,U+ACF5,U+ACFC-ACFD,U+AD00,U+AD11,U+AD34,U+AD50,U+AD6C-AD6D,U+AD70,U+AD74-AD75,U+AD7F,U+AD81,U+AD8C,U+ADC0,U+ADDC,U+ADE0,U+ADF8,U+ADFC,U+AE00,U+AE08-AE09,U+AE0B,U+AE30,U+AE34,U+AE38,U+AE40,U+AE43,U+AE4C,U+AE50,U+AE54,U+AE5C,U+AE65,U+AEBC,U+AECD,U+AED0,U+AED8,U+AF2C-AF2D,U+AF34,U+AF43,U+AFB8,U+AFBC,U+AFC0,U+AFC8,U+AFD4,U+AFE8,U+B00C,U+B014,U+B01C,U+B044,U+B048,U+B04A,U+B054,U+B05D,U+B07C,U+B08C,U+B098,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0AC,U+B0AE,U+B0B1,U+B0B4,U+B0B8,U+B0BC,U+B0C4-B0C5,U+B0C8,U+B0D0,U+B0E5,U+B108-B109,U+B110,U+B113,U+B118,U+B123-B125,U+B137,U+B140-B141,U+B144,U+B150,U+B154,U+B158,U+B178-B179,U+B17C,U+B180,U+B192-B193,U+B204,U+B208,U+B20C,U+B214,U+B220,U+B234,U+B258,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2AC,U+B2C8-B2C9,U+B2CC,U+B2D8,U+B2E4-B2E5,U+B2E8,U+B2EB-B2EC,U+B2F4-B2F5,U+B2F9,U+B300,U+B354-B355,U+B358,U+B35C,U+B364,U+B367,U+B369,U+B36E,U+B370,U+B378,U+B383,U+B3C4-B3C5,U+B3C8,U+B3CB-B3CC,U+B3D9,U+B3FC,U+B410,U+B418,U+B41C,U+B420,U+B428-B429,U+B450-B451,U+B454,U+B458,U+B460,U+B465,U+B46C,U+B480,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4E6,U+B4EC,U+B4F1,U+B514,U+B518,U+B529-B52A,U+B530-B531,U+B54C,U+B550,U+B5A0,U+B5A4,U+B5A8,U+B5BB,U+B610-B611,U+B6AB,U+B6F0,U+B728,U+B72F-B730,U+B73B,U+B744,U+B760,U+B775,U+B77C-B77D,U+B780,U+B78C,U+B78F,U+B791,U+B797-B799,U+B79C,U+B7A8-B7A9,U+B7AD,U+B7C9,U+B7EC-B7ED,U+B7F0,U+B7FC-B7FD,U+B800,U+B808,U+B80C,U+B810,U+B818-B819,U+B824-B825,U+B82C,U+B834-B835,U+B837-B838,U+B840,U+B85C-B85D,U+B860,U+B864,U+B86C,U+B86F,U+B8CC,U+B8E8,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0-B9D1,U+B9DB,U+B9DD-B9DE,U+B9E1,U+B9E4,U+B9E8,U+BA38-BA39,U+BA3C,U+BA48,U+BA54,U+BA5C,U+BA70,U+BA74,U+BA78,U+BA85,U+BA87,U+BAA8-BAA9,U+BAAC,U+BAB0,U+BAB9,U+BABB,U+BAFC,U+BB34,U+BB36,U+BB38,U+BB3B-BB3C,U+BB50,U+BBA4,U+BBC0,U+BBF8-BBF9,U+BBFC,U+BC00,U+BC08,U+BC0D,U+BC11,U+BC14-BC16,U+BC18,U+BC1B-BC1D,U+BC24,U+BC29,U+BC2D,U+BC30-BC31,U+BC84,U+BC88,U+BC8C,U+BC94-BC95,U+BCA0,U+BCA4,U+BCA8,U+BCBD,U+BCC0,U+BCC4,U+BCCD,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD04,U+BD10,U+BD80-BD81,U+BD84,U+BD88,U+BD93,U+BD95,U+BD99,U+BDF0,U+BE0C,U+BE10,U+BE14,U+BE44-BE45,U+BE48,U+BE5B,U+BE60-BE61,U+BE68,U+BE74,U+BE7C-BE7D,U+BE80,U+BE8C,U+BE90,U+BF48,U+BF51,U+BFCD,U+BFD0,U+C058,U+C05C,U+C060,U+C0AC,U+C0B0,U+C0B4,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C0DD,U+C0E4,U+C11C-C11E,U+C120,U+C124,U+C12C,U+C12F,U+C131,U+C138-C139,U+C13C,U+C140,U+C148,U+C14B-C14C,U+C154,U+C158,U+C168,U+C170,U+C18C-C18D,U+C190,U+C194,U+C1A1,U+C1C4,U+C1FC,U+C218,U+C21C,U+C220,U+C228,U+C22B,U+C26C,U+C27D,U+C288,U+C2A4,U+C2A8,U+C2AC,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E3-C2E4,U+C2EC,U+C2F6,U+C2F8,U+C30D,U+C313,U+C368,U+C37C,U+C4F0,U+C4F4,U+C4F8,U+C500,U+C50C,U+C528-C529,U+C544-C545,U+C548-C54A,U+C54C,U+C554-C555,U+C558-C559,U+C55E,U+C560-C561,U+C568,U+C570,U+C57C-C57D,U+C580,U+C587,U+C58F,U+C591,U+C598,U+C5B4-C5B5,U+C5B8-C5B9,U+C5BC,U+C5C4-C5C6,U+C5C8,U+C5D0-C5D1,U+C5D4,U+C5D8,U+C5E3,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C5FC,U+C600-C601,U+C605-C606,U+C608,U+C61B,U+C624-C625,U+C628,U+C62C,U+C62E,U+C634-C635,U+C637,U+C639,U+C640,U+C644,U+C654-C655,U+C65C,U+C678,U+C67C,U+C694-C695,U+C6A7,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6C3,U+C6C5,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6EC,U+C6F9,U+C704,U+C708,U+C717,U+C720-C721,U+C728,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774,U+C778,U+C77C-C77D,U+C784-C785,U+C787-C788,U+C78A,U+C790-C791,U+C794,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7C1,U+C7C8,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C820,U+C824,U+C838,U+C84C,U+C870,U+C874,U+C880-C881,U+C885,U+C88B-C88C,U+C8FC-C8FD,U+C900,U+C904,U+C90C-C90D,U+C911,U+C918,U+C988,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9D9,U+C9DC-C9DD,U+C9E7,U+C9F1,U+C9F8,U+CABD,U+CBE4,U+CC0D,U+CC28-CC29,U+CC2C,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC60,U+CC98,U+CC9C,U+CCA0,U+CCA9,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CCE4,U+CD08-CD09,U+CD1D,U+CD2C,U+CD5C,U+CD94-CD95,U+CD98,U+CD9C,U+CDA4,U+CDA9,U+CDB0,U+CDE8,U+CE20-CE21,U+CE58-CE59,U+CE5C,U+CE60,U+CE68,U+CE6D,U+CE74,U+CE78,U+CE7C,U+CE89,U+CE90,U+CE98,U+CEA0-CEA1,U+CEE4,U+CEE8,U+CEF4,U+CF00,U+CF13,U+CF1C,U+CF24,U+CF2C,U+CF30,U+CF54,U+CF58,U+CF5C,U+CF64,U+CF74,U+CFC4,U+CFE0,U+D018,U+D034,U+D050,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0A8,U+D0B4,U+D0B9,U+D0C0-D0C1,U+D0C8,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D134,U+D14C-D14D,U+D150,U+D154,U+D1A0,U+D1A4,U+D1B5,U+D1F4,U+D22C,U+D230,U+D23C,U+D241,U+D280,U+D29C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2C8,U+D2F0-D2F1,U+D30C,U+D30E,U+D310,U+D314,U+D31D,U+D328,U+D32C,U+D33B,U+D37C,U+D380,U+D398,U+D39C,U+D3A0,U+D3B4,U+D3B8,U+D3BC,U+D3C9,U+D3EC-D3ED,U+D3F0,U+D3F4,U+D3FC,U+D401,U+D45C,U+D478,U+D480,U+D488,U+D48D,U+D4E8,U+D504,U+D508,U+D50C,U+D53C-D53D,U+D544,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56B,U+D56D,U+D574,U+D578,U+D588-D589,U+D5A5,U+D5C8,U+D5CC,U+D5D8,U+D5E4,U+D5E8,U+D600,U+D604,U+D611,U+D614-D615,U+D61C,U+D638,U+D63C,U+D640,U+D648,U+D64D,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D69F,U+D6A8,U+D6C4,U+D718,U+D734,U+D750-D751,U+D754,U+D758,U+D760,U+D770,U+D788,U+D78C,U+D798}
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/montserrat-800.woff2") format("woff2");font-weight:800;font-display:swap}
+.lw{max-width:760px;margin:clamp(12px,3vw,28px) auto 0}
+.lw-book{position:relative;background:#fffdf9;color:#2a1a10;border-radius:6px 14px 14px 6px;box-shadow:0 1px 2px rgba(60,30,10,.18),0 18px 40px rgba(60,30,10,.2);padding:clamp(28px,6vw,56px) clamp(20px,6vw,60px) clamp(28px,5vw,48px) clamp(30px,7vw,72px);line-height:1.75;font-size:16px}
+.lw-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(10px,2vw,16px);border-radius:6px 0 0 6px;background:linear-gradient(90deg,#9a3412,#c2410c 60%,#e0763a)}
+.lw-no{display:flex;justify-content:space-between;font-family:"Montserrat","Jua",sans-serif;font-weight:800;font-size:11px;letter-spacing:.18em;color:#b4652d}
+body .lw h1.lw-t{margin:18px 0 4px;text-align:center;font-family:"Jua",sans-serif!important;font-weight:400;font-size:clamp(36px,8vw,52px);line-height:1.1;letter-spacing:0;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12;background:none!important}
+.lw-sub{margin:0;text-align:center;color:#8a5a3a;font-size:14px}
+.lw-t::after{content:"";display:block;width:2.6em;height:4px;margin:.4em auto 0;background:linear-gradient(90deg,#f06a1a,#c2410c);border-radius:1em}
+.lw-ch{margin-top:34px}
+.lw-top .lw-a{margin:14px 0 4px;outline:2px solid #c2410c;outline-offset:10px;border-radius:12px}
+body .lw-ch h2{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #e6c7a3;font-family:"Jua",sans-serif!important;font-weight:400;font-size:22px;color:#7c2d12;text-align:left;background:none}
+body .lw-ch h2::before,body .lw-ch h2::after{content:none!important;display:none!important}
+.lw-ch h2 span{color:#c2410c}
+.lw-a{padding:14px 0 16px;border-bottom:1px dashed #e6c7a3}
+.lw-a:last-child{border-bottom:0}
+body .lw-a h3{margin:0 0 4px;font-family:"Jua",sans-serif!important;font-weight:400;font-size:18px;color:#5a3a24}
+.lw-a h3 b{font-weight:400;color:#c2410c;margin-right:2px}
+.lw-a p{margin:0}
+.lw-q{text-wrap:pretty;margin:10px 0 0;padding:10px 14px;border-left:4px solid #f0a46a;border-radius:0 10px 10px 0;background:#fff4e8;font-size:15px}
+.lw-k{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:#c2410c;color:#fff;font-family:"Jua",sans-serif;font-size:12px;line-height:1.7;vertical-align:1px}
+.lw-q q{quotes:"「" "」";color:#2a1a10;word-break:keep-all;overflow-wrap:anywhere}
+.lw-q .lw-src{display:block;margin-top:4px;padding-block:6px;color:#9a3412;font-size:13px}
+.lw-q a{display:block;width:fit-content;margin-top:4px;padding-block:6px;color:#9a3412;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lw-end{margin:30px 0 0;text-align:center;font-family:"Jua",sans-serif;color:#7c2d12;font-size:17px}
+.lw-end a{color:#c2410c}
+.lw-note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.lw-book{font-size:15px}.lw-q{font-size:14px}}
+</style>
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/v5.css">
+<script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
+</head>
+<body data-look="log" data-page="law">
+<nav class="top"><div class="wrap"><a class="logo" href="../index.html">미우뮤 로그</a><div class="links"><a href="../index.html">홈</a><a href="profile.html">프로필</a><a href="timeline.html">코스 타임라인</a><a href="calendar.html">일정 캘린더</a><a href="records.html">글 기록</a><a href="contract.html">밍나계약서!</a><a href="law.html" aria-current="page">미우뮤 법전</a><a href="guestbook.html">방명록</a><a href="https://formiumyu.github.io/miumuseum/">미우뮤지엄</a><a href="note.html">제작자 소개란</a><a class="nav-login" href="account.html">로그인</a></div></div></nav>
+<div class="wrap">
+<section class="lw" aria-labelledby="lwTitle">
+ <div class="lw-book">
+  <div class="lw-no"><span>MIUMYU LOG</span><span>CODE OF MINGNA</span></div>
+  <h1 class="lw-t" id="lwTitle">미우뮤 법전</h1>
+  <p class="lw-sub">밍나계약서 시행 세칙 · 근거 조문은 미우뮤 본인 X 글</p>
+  <section class="lw-ch lw-top"><h2><span>최우선 조항</span></h2>
+   <article class="lw-a">
+    <h3><b>제0조</b> (오시헨 금지)</h3>
+    <p>밍나는 미우뮤에게서 다른 오시로 갈아타지 아니한다. 이 조항은 이 법전의 모든 조항에 앞선다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>가장 중요한 조항.. 그건 바로 / 오시헨 시 사형&lt;&lt;&lt;</q><a href="https://x.com/miumyu_3rd/status/2135711840688902225" target="_blank" rel="noopener">미우뮤, 26.12.23 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제1장</span> 총칙</h2>
+   <article class="lw-a">
+    <h3><b>제1조</b> (계약의 성립)</h3>
+    <p>미우뮤를 팔로우한 순간, 매달 일정량의 가챠운을 상납하는 계약이 성립한다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>저를 팔로우한 순간 / 월 일정량의 가챠운을 상납하는 계약이 채결된거거든요..</q><a href="https://x.com/miumyu_cosplay/status/1881895719533252734" target="_blank" rel="noopener">미우뮤, 25.1.22 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제2조</b> (해지 금지)</h3>
+    <p>제1조의 계약은 어떠한 사유로도 무를 수 없다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>이건 무를 수 없음 👍</q><a href="https://x.com/miumyu_cosplay/status/1881895719533252734" target="_blank" rel="noopener">미우뮤, 25.1.22 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제3조</b> (밍나 신고 의무)</h3>
+    <p>밍나는 미우뮤를 만나면 자신이 밍나임을 반드시 밝힌다. 밝힌 밍나에게는 나데나데가 지급된다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>밍나면 밍나라고 말 꼭 해주기!! 매우중요</q><a href="https://x.com/miumyu_3rd/status/2128817875582627864" target="_blank" rel="noopener">미우뮤, 26.12.4 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제2장</span> 가챠</h2>
+   <article class="lw-a">
+    <h3><b>제4조</b> (가챠의 성격)</h3>
+    <p>가챠는 중독이 아니라 엄연한 학술 활동으로 본다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>가챠중독이아니라<wbr>엄연히<wbr>레포트준비의<wbr>일환입니다</q><a href="https://x.com/miumyu_cosplay/status/1933170940994809928" target="_blank" rel="noopener">미우뮤, 25.6.12 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제5조</b> (명함의 효력)</h3>
+    <p>밍뮤의 명함을 지갑에 넣고 다니는 자는 가챠 확률 상승 버프를 받는다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>지갑에 넣어두면 행운(?) 버프가 생김</q><a href="https://x.com/miumyu_cosplay/status/1973613327399182797" target="_blank" rel="noopener">미우뮤, 25.10.2 X 본계</a></blockquote>
+   </article>
+   <article class="lw-a">
+    <h3><b>제6조</b> (천장 캐릭터의 지위)</h3>
+    <p>천장을 쳐서 데려온 캐릭터도 똑같이 사랑해야 한다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>천장이라도 사랑할 수 밖에🥺</q><a href="https://x.com/miumyu_3rd/status/2029484652097077667" target="_blank" rel="noopener">미우뮤, 26.3.5 X 부계</a></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>제3장</span> 배지</h2>
+   <article class="lw-a">
+    <h3><b>제7조</b> (배지 소지자의 감시 회피)</h3>
+    <p>배지를 가진 밍나는 상시 감시된다. 하지만 당일날 픽뚫이 발생할 경우 불쌍한 밍나를 위해 밍뮤가 감시를 잠깐 멈춰준다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><span>배지를 가지고 있어도 감시를 피하는 조항을 만들어 달라는 밍나의 청원이 있었음</span><span class="lw-src">어느 한 밍나의 요청사항, 26.12.23</span></blockquote>
+   </article>
+  </section>
+  <section class="lw-ch"><h2><span>부칙</span></h2>
+   <article class="lw-a">
+    <h3><b>부칙 제1조</b> (출석 독촉)</h3>
+    <p>행사 공지가 뜨면 밍나는 서둘러 간다.</p>
+    <blockquote class="lw-q"><span class="lw-k">근거 조문</span><q>뭐얏 아직 마감 안 쳤다~~ 얼른 와랏</q><a href="https://x.com/miumyu_3rd/status/2108815621433839964" target="_blank" rel="noopener">미우뮤, 26.10.10 X 부계</a></blockquote>
+   </article>
+   <article class="lw-a"><h3><b>부칙 제2조</b> (시행일)</h3><p>이 법전은 밍나가 미우뮤를 팔로우한 날부터 시행한다. 밍나계약서와 함께 읽는다.</p></article>
+  </section>
+  <p class="lw-end">이상. <a href="contract.html">아직 계약 안 했다면 밍나계약서로 →</a></p>
+ </div>
+ <p class="lw-note">조항은 장난으로 지은 것이고, 근거 조문은 미우뮤 본인 글을 그대로 옮겼습니다.</p>
+</section>
+<footer class="foot">
+<p>팬이 만든 비공식 기록입니다.</p>
+</footer>
+</div>
+<script src="../assets/xmas.js" defer></script>
+<script src="../assets/v5.js" defer></script>
+<script src="../assets/bgm.js" defer></script>
+</body>
+</html>
